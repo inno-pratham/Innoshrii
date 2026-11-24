@@ -16,20 +16,20 @@ export default function HomePage() {
       {/* 1. Hero Section (Figma Frame 15) */}
       <HeroSection />
 
-      {/* 2. Client Logo Marquee (Figma Frame 279) */}
-      <DeploymentsSection />
-
-      {/* 3. Products Vertical Slider Section (Figma Frame 291 / 378 / 372:4294) */}
+      {/* 2. Products Vertical Slider Section (Figma Frame 291 / 378 / 372:4294) */}
       <ProductsSliderSection />
 
-      {/* 4. One Platform CTA Card (Figma Frame 364) */}
+      {/* 3. One Platform CTA Card (Figma Frame 364) */}
       <CtaCardSection />
 
-      {/* 5. Platform Capabilities 4 Alternating Cards (Figma Frame 343) */}
+      {/* 4. Platform Capabilities 4 Alternating Cards (Figma Frame 343) */}
       <PlatformCapabilities />
 
-      {/* 6. The ResilBiz-AI Advantage 4-Row Card (Figma Frame 363) */}
+      {/* 5. The ResilBiz-AI Advantage 4-Row Card (Figma Frame 363) */}
       <AdvantageSection />
+
+      {/* 6. Client Logo Marquee (Moved below The ResilBiz-AI Advantage) */}
+      <DeploymentsSection />
 
       {/* 7. Industries We Serve 6-Card Grid (Figma Frame 362) */}
       <IndustriesSection />
