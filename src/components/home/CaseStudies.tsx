@@ -26,15 +26,15 @@ export default function CaseStudies() {
         </div>
 
         {/* 1. TOP GRID: 2 LEFT, 2 RIGHT (4 CARDS TOTAL) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
           {topFour.map((cs) => (
             <article
               key={cs.id}
-              className="border border-slate-200 rounded-md overflow-hidden bg-white hover:border-slate-300 hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
+              className="border border-slate-200 rounded-md overflow-hidden bg-white hover:border-slate-400 hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
             >
               <div>
                 {/* Visual Header */}
-                <div className="relative w-full h-[220px] bg-slate-900 overflow-hidden">
+                <div className="relative w-full h-[180px] sm:h-[195px] bg-slate-900 overflow-hidden">
                   <Image
                     src={cs.heroImage}
                     alt={cs.title}
@@ -42,35 +42,35 @@ export default function CaseStudies() {
                     className="object-cover transition-transform duration-500 group-hover:scale-105 opacity-90"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                  <div className="absolute top-4 left-4">
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-950/80 backdrop-blur-md text-white border border-white/10">
+                  <div className="absolute top-3 left-3">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-slate-950/80 backdrop-blur-md text-white border border-white/10">
                       {cs.sectorBadge}
                     </span>
                   </div>
-                  <div className="absolute bottom-3 left-4 text-xs font-mono text-slate-200">
+                  <div className="absolute bottom-2.5 left-3 text-[11px] font-mono text-slate-200">
                     {cs.client} &bull; {cs.location}
                   </div>
                 </div>
 
                 {/* Content */}
-                <div className="p-6 space-y-4">
-                  <h3 className="text-xl font-bold text-slate-900 leading-snug group-hover:text-[#0066ff] transition-colors">
+                <div className="p-4 sm:p-5 space-y-3">
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900 leading-snug group-hover:text-slate-950 transition-colors font-manrope">
                     <Link href={`/case-studies/${cs.slug}`}>
                       {cs.title}
                     </Link>
                   </h3>
 
-                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed line-clamp-3">
+                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed line-clamp-2 font-inter">
                     {cs.summary}
                   </p>
 
                   {/* Primary Highlight Metric Tile */}
-                  <div className="p-3.5 rounded-md bg-slate-50 border border-slate-200 flex items-center justify-between">
+                  <div className="p-3 rounded-md bg-slate-50 border border-slate-200 flex items-center justify-between">
                     <div>
-                      <div className="text-2xl font-extrabold font-mono text-[#0066ff]">
+                      <div className="text-xl font-extrabold font-mono text-[#0066ff]">
                         {cs.primaryMetric.value}
                       </div>
-                      <div className="text-xs text-slate-600 font-medium">
+                      <div className="text-[11px] text-slate-600 font-medium">
                         {cs.primaryMetric.label}
                       </div>
                     </div>
@@ -79,7 +79,7 @@ export default function CaseStudies() {
               </div>
 
               {/* Bottom Modules & Action */}
-              <div className="p-6 pt-0 border-t border-slate-100 mt-4 flex items-center justify-between gap-3">
+              <div className="p-4 sm:p-5 pt-0 border-t border-slate-100 mt-2 flex items-center justify-between gap-3">
                 <div className="text-[11px] font-mono text-slate-500 truncate max-w-[200px]" title={cs.productsUsed.join(", ")}>
                   <span>Modules: </span>
                   <span className="text-slate-800 font-semibold">{cs.productsUsed.join(", ")}</span>
@@ -87,7 +87,7 @@ export default function CaseStudies() {
 
                 <Link
                   href={`/case-studies/${cs.slug}`}
-                  className="h-9 px-4 bg-slate-900 hover:bg-[#0066ff] text-white rounded-md text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  className="h-8 px-3.5 bg-slate-900 hover:bg-[#0066ff] text-white rounded-md text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 font-outfit"
                 >
                   <span>Read Case Study</span>
                   <ArrowRight className="w-3.5 h-3.5" />

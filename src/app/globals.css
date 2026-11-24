@@ -19,6 +19,8 @@
   --color-brand-card: #161f32;
   --color-brand-tint: #f3f7fc;
   --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heading: var(--font-manrope), sans-serif;
+  --font-button: var(--font-outfit), sans-serif;
 }
 
 html {
@@ -39,8 +41,27 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-manrope), sans-serif;
   letter-spacing: -0.02em;
+}
+
+button,
+[role="button"],
+.font-button,
+a[class*="rounded-full"][class*="bg-"] {
+  font-family: var(--font-outfit), sans-serif;
+}
+
+.font-manrope {
+  font-family: var(--font-manrope), sans-serif;
+}
+
+.font-outfit {
+  font-family: var(--font-outfit), sans-serif;
+}
+
+.font-inter {
+  font-family: var(--font-inter), sans-serif;
 }
 
 /* Custom scrollbar - Both Vertical & Horizontal */

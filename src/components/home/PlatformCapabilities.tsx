@@ -63,15 +63,15 @@ export default function PlatformCapabilities() {
         </div>
 
         {/* 4 Alternating Cards Grid */}
-        <div className="flex flex-col gap-6 max-w-[1054px] mx-auto">
+        <div className="flex flex-col gap-5 max-w-[1054px] mx-auto">
           {cards.map((card) => (
             <div
               key={card.id}
-              className="bg-white border-[#c2cbd6] border rounded-lg p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow flex flex-col md:flex-row items-center gap-8 lg:gap-12"
+              className="bg-white border-[#c2cbd6] border rounded-lg p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col md:flex-row items-center gap-6 lg:gap-8"
             >
               {/* Image Left */}
               {card.imagePosition === "left" && (
-                <div className="w-full md:w-[350px] h-[220px] sm:h-[260px] relative rounded-md overflow-hidden shrink-0 shadow-sm bg-slate-900">
+                <div className="w-full md:w-[280px] h-[190px] sm:h-[210px] relative rounded-md overflow-hidden shrink-0 shadow-sm bg-slate-900">
                   <Image
                     src={card.image}
                     alt={card.title}
@@ -83,32 +83,32 @@ export default function PlatformCapabilities() {
 
               {/* Text Content */}
               <div className="flex-1 flex flex-col justify-center">
-                <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-3">
+                <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mb-2 font-manrope">
                   <Link
                     href={`/capabilities/${card.slug}`}
-                    className="hover:text-[#0066ff] transition-colors"
+                    className="hover:text-slate-700 transition-colors"
                   >
                     {card.title}
                   </Link>
                 </h3>
-                <p className="text-slate-600 text-base leading-relaxed mb-6">
+                <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-4 font-inter">
                   {card.description}
                 </p>
-                <div className="flex flex-wrap gap-2 mb-6">
+                <div className="flex flex-wrap gap-2 mb-4">
                   {card.tags.map((tag, tIdx) => (
                     <span
                       key={tIdx}
-                      className="px-3 py-1 rounded-md text-xs sm:text-sm font-medium bg-[#f0f6ff] text-[#045fc8] border border-blue-200/60"
+                      className="px-3.5 py-1 rounded-full text-xs font-medium bg-[#f0f6ff] text-[#045fc8] border border-blue-200/60 font-inter"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
 
-                <div className="pt-3 border-t border-slate-100">
+                <div className="pt-2.5 border-t border-slate-100">
                   <Link
                     href={`/capabilities/${card.slug}`}
-                    className="text-xs font-semibold text-[#0066ff] hover:underline inline-flex items-center gap-1 group"
+                    className="text-xs font-semibold text-[#0066ff] hover:underline inline-flex items-center gap-1 group font-outfit"
                   >
                     <span>View Architecture Specification</span>
                     <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -118,7 +118,7 @@ export default function PlatformCapabilities() {
 
               {/* Image Right */}
               {card.imagePosition === "right" && (
-                <div className="w-full md:w-[350px] h-[220px] sm:h-[260px] relative rounded-md overflow-hidden shrink-0 shadow-sm bg-slate-900 order-first md:order-last">
+                <div className="w-full md:w-[280px] h-[190px] sm:h-[210px] relative rounded-md overflow-hidden shrink-0 shadow-sm bg-slate-900 order-first md:order-last">
                   <Image
                     src={card.image}
                     alt={card.title}

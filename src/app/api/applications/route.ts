@@ -52,7 +52,6 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
-    await initDb();
     const body = await req.json();
     const {
       jobId,
@@ -85,28 +84,7 @@ export async function POST(req: NextRequest) {
     const note = coverNote || whyFit || "";
     const parsedJobId = jobId && !isNaN(parseInt(jobId, 10)) ? parseInt(jobId, 10) : null;
 
-    const result = await pool.query(
-      `INSERT INTO job_applications (
-        job_id, job_title, full_name, email, phone, linkedin, portfolio, experience_years, resume_file_name, resume_data, cover_note, status
-      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, 'New') RETURNING *;`,
-      [
-        parsedJobId,
-        jobTitle,
-        candidateName,
-        email,
-        phone,
-        linkedin,
-        portfolio,
-        experienceYears,
-        resumeFileName,
-        resumeData,
-        note,
-      ]
-    );
-
-    const appResult = normalizeApp(result.rows[0]);
-
-    // Dispatch confirmation and notification emails via Nodemailer
+    // 1. Dispatch emails directly to careers@innoshri.com AND sender confirmation
     try {
       await sendCareerApplicationEmails({
         fullName: candidateName,
@@ -122,8 +100,49 @@ export async function POST(req: NextRequest) {
       console.error("Nodemailer dispatch error on application:", mailErr);
     }
 
+    // 2. Optional best-effort database recording (non-blocking if DB is not configured)
+    let appResult = null;
+    try {
+      await initDb();
+      const result = await pool.query(
+        `INSERT INTO job_applications (
+          job_id, job_title, full_name, email, phone, linkedin, portfolio, experience_years, resume_file_name, resume_data, cover_note, status
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, 'New') RETURNING *;`,
+        [
+          parsedJobId,
+          jobTitle,
+          candidateName,
+          email,
+          phone,
+          linkedin,
+          portfolio,
+          experienceYears,
+          resumeFileName,
+          resumeData,
+          note,
+        ]
+      );
+      if (result.rows.length > 0) {
+        appResult = normalizeApp(result.rows[0]);
+      }
+    } catch (dbErr) {
+      console.warn("Database storage skipped or unavailable for application:", (dbErr as Error).message);
+    }
+
     return NextResponse.json(
-      { success: true, application: appResult },
+      {
+        success: true,
+        message: "Application submitted and dispatched to careers@innoshri.com successfully.",
+        application: appResult || {
+          id: String(Date.now()),
+          fullName: candidateName,
+          email,
+          phone,
+          jobTitle,
+          status: "New",
+          submittedAt: new Date().toISOString().split("T")[0],
+        },
+      },
       { status: 201 }
     );
   } catch (error) {

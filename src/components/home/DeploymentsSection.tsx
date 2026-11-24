@@ -31,7 +31,11 @@ export default function DeploymentsSection() {
           {BRAND_LOGOS.map((logo, idx) => (
             <div
               key={`logo-1-${idx}`}
-              className="relative h-10 sm:h-12 w-32 sm:w-40 mx-6 sm:mx-8 flex items-center justify-center shrink-0"
+              className={`relative mx-6 sm:mx-8 flex items-center justify-center shrink-0 ${
+                logo.name === "HPL India"
+                  ? "h-14 sm:h-16 w-44 sm:w-52 scale-125"
+                  : "h-9 sm:h-11 w-32 sm:w-36"
+              }`}
             >
               <Image
                 src={logo.src}
@@ -47,7 +51,11 @@ export default function DeploymentsSection() {
           {BRAND_LOGOS.map((logo, idx) => (
             <div
               key={`logo-2-${idx}`}
-              className="relative h-10 sm:h-12 w-32 sm:w-40 mx-6 sm:mx-8 flex items-center justify-center shrink-0"
+              className={`relative mx-6 sm:mx-8 flex items-center justify-center shrink-0 ${
+                logo.name === "HPL India"
+                  ? "h-14 sm:h-16 w-44 sm:w-52 scale-125"
+                  : "h-9 sm:h-11 w-32 sm:w-36"
+              }`}
             >
               <Image
                 src={logo.src}

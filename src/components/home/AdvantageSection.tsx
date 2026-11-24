@@ -34,26 +34,26 @@ export default function AdvantageSection() {
           </p>
         </div>
 
-        {/* 4-Row Dark Card with Blue Dots (rounded-lg without excessive rounding) */}
-        <div className="max-w-[1054px] mx-auto bg-[#202d45] rounded-lg p-6 sm:p-12 border border-slate-700/60 shadow-xl flex flex-col divide-y divide-slate-700/80">
+        {/* 4-Row Dark Card with Blue Dots */}
+        <div className="max-w-[1054px] mx-auto bg-[#202d45] rounded-lg p-6 sm:p-10 border border-slate-700/60 shadow-xl flex flex-col divide-y divide-slate-700/80">
           {advantages.map((item, idx) => (
             <div
               key={idx}
-              className={`flex flex-col md:flex-row md:items-center gap-4 md:gap-10 ${
-                idx === 0 ? "pb-6" : idx === advantages.length - 1 ? "pt-6" : "py-6"
+              className={`flex flex-col md:flex-row md:items-center gap-4 md:gap-8 ${
+                idx === 0 ? "pb-5" : idx === advantages.length - 1 ? "pt-5" : "py-5"
               }`}
             >
-              <div className="flex items-center gap-3.5 md:w-[300px] shrink-0">
+              <div className="flex items-center gap-3 md:w-[260px] shrink-0">
                 {/* Glowing Blue Dot Indicator */}
                 <div className="w-3.5 h-3.5 rounded-full bg-[rgba(85,166,255,0.4)] flex items-center justify-center shrink-0">
                   <div className="w-2 h-2 rounded-full bg-[#55a6ff]" />
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-[#55a6ff]">
+                <h3 className="text-base sm:text-lg font-bold text-[#55a6ff] font-manrope">
                   {item.title}
                 </h3>
               </div>
 
-              <p className="text-[#dae1ec] text-base sm:text-lg font-medium leading-relaxed flex-1">
+              <p className="text-[#dae1ec] text-sm sm:text-base font-normal leading-relaxed flex-1 font-inter">
                 {item.description}
               </p>
             </div>

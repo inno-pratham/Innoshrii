@@ -44,7 +44,8 @@ export async function sendContactEmails(data: {
 }) {
   const transporter = getTransporter();
   const teamRecipients = [
-    process.env.ADMIN_NOTIFICATION_EMAIL || "contact.us@innoshri.com",
+    process.env.SUPPORT_EMAIL || "support@innoshri.com",
+    process.env.ADMIN_NOTIFICATION_EMAIL,
     process.env.TEST_NOTIFICATION_EMAIL,
   ].filter(Boolean) as string[];
 
@@ -209,7 +210,8 @@ export async function sendCareerApplicationEmails(data: {
 }) {
   const transporter = getTransporter();
   const teamRecipients = [
-    process.env.ADMIN_NOTIFICATION_EMAIL || "contact.us@innoshri.com",
+    process.env.CAREERS_EMAIL || "careers@innoshri.com",
+    process.env.ADMIN_NOTIFICATION_EMAIL,
     process.env.TEST_NOTIFICATION_EMAIL,
   ].filter(Boolean) as string[];
 
