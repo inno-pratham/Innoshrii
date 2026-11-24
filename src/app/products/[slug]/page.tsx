@@ -127,21 +127,21 @@ async function ProductContent({ params }: ProductPageProps) {
     notFound();
   }
 
-  // Staircase items
+  // Staircase items - compact ascending heights
   const STAIRCASE_ITEMS = [
-    { slug: "wea", code: "WEA", name: "ResilBiz-AI WEA", height: "h-36 sm:h-44", color: "text-[#0066ff]" },
-    { slug: "eam", code: "EAM", name: "ResilBiz-AI EAM", height: "h-44 sm:h-56", color: "text-[#045fc8]" },
-    { slug: "cbm", code: "CBM", name: "ResilBiz-AI CBM", height: "h-52 sm:h-68", color: "text-[#045fc8]" },
-    { slug: "oex", code: "OEX", name: "ResilBiz-AI OEX", height: "h-60 sm:h-80", color: "text-[#045fc8]" },
-    { slug: "growth", code: "Growth", name: "ResilBiz-AI Growth", height: "h-68 sm:h-92", isGrowth: true }
+    { slug: "wea", code: "WEA", name: "ResilBiz-AI WEA", height: "h-16 sm:h-20", color: "text-[#0066ff]" },
+    { slug: "eam", code: "EAM", name: "ResilBiz-AI EAM", height: "h-20 sm:h-26", color: "text-[#045fc8]" },
+    { slug: "cbm", code: "CBM", name: "ResilBiz-AI CBM", height: "h-24 sm:h-32", color: "text-[#045fc8]" },
+    { slug: "oex", code: "OEX", name: "ResilBiz-AI OEX", height: "h-28 sm:h-38", color: "text-[#045fc8]" },
+    { slug: "growth", code: "Growth", name: "ResilBiz-AI Growth", height: "h-32 sm:h-44", isGrowth: true }
   ];
 
   return (
     <div className="bg-white">
       {/* ============================================================== */}
-      {/* 1. HERO SECTION (Screenshot 2)                                  */}
+      {/* 1. HERO SECTION (Matching Home Hero Typography & Sizing)        */}
       {/* ============================================================== */}
-      <section className="bg-[#031723] text-white pt-24 sm:pt-32 pb-20 lg:pb-28 relative overflow-hidden">
+      <section className="bg-[#031723] text-white pt-20 sm:pt-24 pb-8 sm:pb-12 relative overflow-hidden">
         {/* Subtle radial ambient light */}
         <div className="absolute top-1/4 right-1/4 w-[600px] h-[600px] bg-[#045fc8]/15 rounded-full blur-[140px] pointer-events-none" />
 
@@ -150,24 +150,24 @@ async function ProductContent({ params }: ProductPageProps) {
             {/* Left Hero Content */}
             <div className="lg:col-span-6 flex flex-col items-start">
               {/* Tag pill */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#045fc8] bg-[#045fc8]/10 text-xs font-semibold text-white tracking-wide mb-6">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#e2e5e8]/60 text-[#e2e5e8] text-xs sm:text-sm mb-4 backdrop-blur-sm font-inter">
                 <span>{product.tagPill || `ResilBiz-AI • ${product.code}`}</span>
               </div>
 
               {/* Main Heading */}
-              <h1 className="text-3xl sm:text-5xl lg:text-5xl font-bold text-white tracking-tight leading-tight mb-6">
+              <h1 className="text-3xl sm:text-5xl lg:text-[56px] font-bold text-white tracking-tight leading-[1.12] mb-3.5 font-manrope">
                 {product.heroTitle || product.name}
               </h1>
 
               {/* Subtitle / Paragraph */}
-              <p className="text-base sm:text-lg text-slate-300 leading-relaxed mb-8 max-w-[620px]">
+              <p className="text-sm sm:text-base lg:text-lg text-[#bac1ca] leading-relaxed mb-6 max-w-[620px] font-inter">
                 {product.heroDesc || product.shortDesc}
               </p>
 
-              {/* CTA Button: Standardized h-[42px] */}
+              {/* CTA Button */}
               <Link
                 href="/contact"
-                className="h-[42px] px-5 bg-[#0066ff] hover:bg-[#0052cc] text-white font-medium text-sm rounded-full inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="h-[40px] px-6 bg-[#0066ff] hover:bg-[#0052cc] text-white rounded-full font-medium text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer font-outfit shadow-sm"
               >
                 <span>Request a demo</span>
                 <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
@@ -237,7 +237,7 @@ async function ProductContent({ params }: ProductPageProps) {
       {/* ============================================================== */}
       {/* 3. CONNECTED INTELLIGENCE / STAIRCASE (Screenshot 5)            */}
       {/* ============================================================== */}
-      <section className="bg-[#031723] text-white py-20 lg:py-28 relative overflow-hidden">
+      <section className="bg-[#031723] text-white py-12 sm:py-16 relative overflow-hidden">
         <div className="max-w-[1440px] mx-auto px-6 lg:px-16">
           {/* Section Tag */}
           <div className="text-center mb-4">
@@ -247,17 +247,17 @@ async function ProductContent({ params }: ProductPageProps) {
           </div>
 
           {/* Heading */}
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-center text-white tracking-tight mb-4">
+          <h2 className="text-2xl sm:text-4xl font-bold text-center text-white tracking-tight mb-3 font-manrope">
             One Intelligence. Five Connected Solutions.
           </h2>
 
           {/* Subtitle */}
-          <p className="text-slate-400 text-center max-w-[760px] mx-auto text-sm sm:text-base leading-relaxed mb-16">
+          <p className="text-slate-400 text-center max-w-[760px] mx-auto text-sm sm:text-base leading-relaxed mb-10 font-inter">
             ResilBiz-AI brings five specialised solutions together through a unified intelligence platform, helping enterprises manage and optimise their operations.
           </p>
 
           {/* Ascending Staircase Cards */}
-          <div className="max-w-[1040px] mx-auto mb-16">
+          <div className="max-w-[1040px] mx-auto mb-10">
             <div className="flex items-end justify-between gap-3 sm:gap-4 border-b border-[#045fc8]/40 pb-0">
               {STAIRCASE_ITEMS.map((item) => {
                 const isActive = item.slug === product.slug;

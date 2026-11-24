@@ -25,7 +25,7 @@ export default function AboutPage() {
   return (
     <div className="bg-[#031723] text-white min-h-screen">
       {/* 1. HERO SECTION WITH INFRASTRUCTURE BG IMAGE */}
-      <section className="relative pt-36 pb-20 overflow-hidden border-b border-white/10">
+      <section className="relative pt-20 sm:pt-24 pb-10 sm:pb-12 overflow-hidden border-b border-white/10">
         {/* Background perspective infrastructure image */}
         <div className="absolute inset-0 pointer-events-none">
           <Image
@@ -38,27 +38,27 @@ export default function AboutPage() {
           <div className="absolute inset-0 bg-gradient-to-b from-[#031723]/60 via-[#031723]/80 to-[#031723]" />
         </div>
 
-        <div className="max-w-4xl mx-auto px-6 text-center relative z-10 space-y-6">
-          <span className="text-xs font-mono font-medium tracking-widest text-[#61aaff] uppercase">
+        <div className="max-w-4xl mx-auto px-6 text-center relative z-10 space-y-4">
+          <span className="text-xs font-mono font-medium tracking-widest text-[#61aaff] uppercase font-inter">
             About InnoShri Technologies
           </span>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.15]">
+          <h1 className="text-3xl sm:text-5xl lg:text-[56px] font-bold tracking-tight text-white leading-[1.12] font-manrope">
             Engineering Physics-Informed Intelligence for Mission-Critical Infrastructure
           </h1>
 
-          <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
+          <p className="text-[#bac1ca] text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl mx-auto font-inter">
             We bridge the gap between legacy operational technology (BMS/SCADA) and modern edge AI to eliminate unplanned outages, slash carbon footprints, and automate facility efficiency.
           </p>
 
-          {/* Clean Metric Counters (Minimalist typographic strip, pure white values) */}
-          <div className="pt-10 grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-white/10 text-center">
+          {/* Clean Metric Counters */}
+          <div className="pt-8 grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-white/10 text-center">
             {aboutPage.stats.map((st, i) => (
               <div key={i} className="space-y-1">
                 <div className="text-2xl sm:text-3xl font-extrabold font-mono text-white">
                   {st.value}
                 </div>
-                <div className="text-xs text-slate-400 font-sans leading-tight">
+                <div className="text-xs text-slate-400 font-inter leading-tight">
                   {st.label}
                 </div>
               </div>

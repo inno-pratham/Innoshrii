@@ -23,7 +23,7 @@ export default function Footer() {
   const sections = contentJson.footer.sections;
 
   return (
-    <footer className="bg-[#161f32] text-white pt-10 pb-3 border-t border-slate-800">
+    <footer className="bg-[#161f32] text-white pt-10 pb-1 border-t border-slate-800">
       <div className="max-w-[1340px] mx-auto px-6 lg:px-8">
         {/* Main Content Area */}
         <div className="pb-5 border-b border-slate-700/60">
@@ -96,14 +96,17 @@ export default function Footer() {
               ))}
             </div>
 
-            {/* Column 3: Walkthrough & Live Demo CTA - Compact & Clean on the RIGHT (3 cols) */}
-            <div className="md:col-span-3 flex flex-col items-start md:items-end justify-start gap-2.5">
+            {/* Column 3: Walkthrough & Live Demo CTA - Aligned Right with subtitle */}
+            <div className="md:col-span-3 flex flex-col items-start md:items-end justify-start gap-2 text-left md:text-right">
               <span className="text-[12px] font-bold text-white uppercase tracking-wider font-mono">
                 Want a walkthrough?
               </span>
+              <p className="text-xs text-slate-300 max-w-[280px] leading-relaxed font-inter">
+                See ResilBiz-AI model your telemetry &amp; calculate energy savings in a live session.
+              </p>
               <Link
                 href="/contact"
-                className="h-9 px-4 bg-[#0066ff] hover:bg-[#0052cc] text-white rounded-md font-medium text-xs inline-flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm whitespace-nowrap"
+                className="h-9 px-4 bg-[#0066ff] hover:bg-[#0052cc] text-white rounded-md font-medium text-xs inline-flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm whitespace-nowrap mt-1 font-outfit"
               >
                 <Calendar className="w-3.5 h-3.5" />
                 <span>Book a live demo now</span>
@@ -157,7 +160,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar: Minimized bottom space as requested */}
-        <div className="pt-3 pb-1 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-xs text-slate-400 pr-16 sm:pr-24">
+        <div className="pt-2 pb-0 flex flex-col md:flex-row items-start md:items-center justify-between gap-2.5 text-xs text-slate-400 pr-16 sm:pr-24">
           {/* Strictly Left-aligned: Copyright + Legal & Policy Links */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-left">
             <span>{contentJson.site.copyright}</span>

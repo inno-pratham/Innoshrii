@@ -37,7 +37,7 @@ export default function CaseStudiesPage() {
   return (
     <div className="bg-[#031723] text-white min-h-screen">
       {/* 1. HERO HEADER WITH PERSPECTIVE INFRASTRUCTURE BG IMAGE */}
-      <section className="relative pt-36 pb-20 border-b border-white/10 overflow-hidden">
+      <section className="relative pt-20 sm:pt-24 pb-10 sm:pb-12 border-b border-white/10 overflow-hidden">
         {/* Background infrastructure perspective image */}
         <div className="absolute inset-0 pointer-events-none">
           <Image
@@ -50,16 +50,16 @@ export default function CaseStudiesPage() {
           <div className="absolute inset-0 bg-gradient-to-b from-[#031723]/60 via-[#031723]/80 to-[#031723]" />
         </div>
 
-        <div className="max-w-4xl mx-auto px-6 text-center space-y-6 relative z-10">
-          <span className="text-xs font-mono font-medium tracking-widest text-[#61aaff] uppercase">
+        <div className="max-w-4xl mx-auto px-6 text-center space-y-4 relative z-10">
+          <span className="text-xs font-mono font-medium tracking-widest text-[#61aaff] uppercase font-inter">
             Field Deployments &amp; Case Studies
           </span>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.15]">
+          <h1 className="text-3xl sm:text-5xl lg:text-[56px] font-bold tracking-tight text-white leading-[1.12] font-manrope">
             Real Facilities. Verified Metrics. Zero Unplanned Downtime.
           </h1>
 
-          <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
+          <p className="text-[#bac1ca] text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl mx-auto font-inter">
             Discover how mission-critical infrastructure operators deploy ResilBiz-AI to eliminate thermal outages, extend asset lifespan, and achieve quantifiable energy conservation.
           </p>
         </div>

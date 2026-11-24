@@ -49,7 +49,7 @@ export default async function CapabilityDetailPage({ params }: Props) {
   return (
     <div className="bg-[#031723] text-white min-h-screen">
       {/* 1. HERO SECTION WITH IMAGE IN BACKGROUND & ARCHITECTURE HUD */}
-      <section className="relative pt-36 pb-20 overflow-hidden border-b border-white/10">
+      <section className="relative pt-20 sm:pt-24 pb-10 sm:pb-14 overflow-hidden border-b border-white/10">
         <div className="absolute inset-0 pointer-events-none">
           <Image
             src={cap.image}
@@ -68,7 +68,7 @@ export default async function CapabilityDetailPage({ params }: Props) {
 
         <div className="max-w-[1240px] mx-auto px-6 lg:px-8 relative z-10">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-xs text-slate-400 mb-8 font-mono">
+          <div className="flex items-center gap-2 text-xs text-slate-400 mb-6 font-mono font-inter">
             <Link href="/" className="hover:text-white transition-colors">
               Home
             </Link>
@@ -80,23 +80,23 @@ export default async function CapabilityDetailPage({ params }: Props) {
             <span className="text-[#61aaff] truncate max-w-xs">{cap.title}</span>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {/* Left 7 Cols: Title & Overview */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-[#61aaff] text-xs font-mono uppercase tracking-wider">
-                <Layers className="w-3.5 h-3.5" />
+            <div className="lg:col-span-7 space-y-4">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#e2e5e8]/60 text-[#e2e5e8] text-xs font-inter mb-1 backdrop-blur-sm">
+                <Layers className="w-3.5 h-3.5 text-[#61aaff]" />
                 <span>Architectural Specification &bull; Core Engine</span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.15]">
+              <h1 className="text-3xl sm:text-5xl lg:text-[56px] font-bold tracking-tight text-white leading-[1.12] font-manrope">
                 {cap.title}
               </h1>
 
-              <p className="text-[#61aaff] text-lg sm:text-xl font-medium leading-snug">
+              <p className="text-[#61aaff] text-base sm:text-lg font-medium leading-snug font-inter">
                 {cap.heroHeadline}
               </p>
 
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+              <p className="text-[#bac1ca] text-sm sm:text-base leading-relaxed font-inter">
                 {cap.heroDescription}
               </p>
 

@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="./public/assets/logo-cube.svg" alt="InnoShri Logo" width="68" height="68" />
+<img src="public/assets/logo-cube.svg" alt="InnoShri Logo" width="68" height="68" />
 <br />
-<img src="./public/assets/logo-text.svg" alt="InnoShri Technologies" width="180" />
+<img src="public/assets/logo-text.svg" alt="InnoShri Technologies" width="180" />
 
 ### Physics-Informed Closed-Loop Intelligence for Mission-Critical Infrastructure
 
@@ -13,7 +13,7 @@
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14+-336791?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![Nodemailer](https://img.shields.io/badge/Nodemailer-SMTP-0066FF?style=for-the-badge&logo=gmail&logoColor=white)](https://nodemailer.com/)
 
-[Website](https://innoshri.com) &bull; [Admin Console](http://localhost:3000/admin) &bull; [Database Schema](schema.sql) &bull; [Documentation](#table-of-contents)
+[Website](https://innoshri.com) &bull; [Database Schema](schema.sql) &bull; [Documentation](#table-of-contents)
 
 </div>
 
@@ -50,7 +50,9 @@
 
 The platform is designed around a zero-latency, modular Next.js 16 App Router architecture backed by native PostgreSQL connection pooling.
 
-![InnoShri Architecture Flow](./public/assets/architecture-flow.svg)
+<p align="center">
+  <img src="public/assets/architecture-flow.svg" alt="InnoShri Architecture Flow" width="100%" />
+</p>
 
 ### Architectural Request & Telemetry Sequence
 
@@ -91,7 +93,9 @@ sequenceDiagram
 
 The codebase is organized into cleanly segregated presentation, data model, business logic, and backend domains:
 
-![InnoShri File Structure](./public/assets/file-structure.svg)
+<p align="center">
+  <img src="public/assets/file-structure.svg" alt="InnoShri File Structure" width="100%" />
+</p>
 
 ```
 innoshri/

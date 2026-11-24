@@ -49,7 +49,7 @@ export default async function CaseStudyDetailPage({ params }: Props) {
   return (
     <div className="bg-[#031723] text-white min-h-screen">
       {/* 1. HERO SECTION - FULL WIDTH WITH FACILITY BACKGROUND IMAGE */}
-      <section className="relative pt-36 pb-20 border-b border-white/10 overflow-hidden">
+      <section className="relative pt-20 sm:pt-24 pb-10 sm:pb-14 border-b border-white/10 overflow-hidden">
         {/* Ambient Facility Background Image */}
         <div className="absolute inset-0 pointer-events-none">
           <Image
@@ -62,9 +62,9 @@ export default async function CaseStudyDetailPage({ params }: Props) {
           <div className="absolute inset-0 bg-gradient-to-b from-[#031723]/60 via-[#031723]/80 to-[#031723]" />
         </div>
 
-        <div className="max-w-[1340px] mx-auto px-6 lg:px-8 space-y-6 relative z-10">
+        <div className="max-w-[1340px] mx-auto px-6 lg:px-8 space-y-4 relative z-10">
           {/* Breadcrumb Navigation */}
-          <div className="flex items-center gap-2 text-xs text-slate-400 font-mono">
+          <div className="flex items-center gap-2 text-xs text-slate-400 font-mono font-inter">
             <Link href="/" className="hover:text-white transition-colors">
               Home
             </Link>
@@ -76,20 +76,20 @@ export default async function CaseStudyDetailPage({ params }: Props) {
             <span className="text-[#61aaff] truncate">{cs.sectorBadge}</span>
           </div>
 
-          <div className="space-y-4 max-w-4xl">
-            <span className="text-xs font-mono font-medium tracking-widest text-[#61aaff] uppercase">
+          <div className="space-y-3 max-w-4xl">
+            <span className="text-xs font-mono font-medium tracking-widest text-[#61aaff] uppercase font-inter">
               {cs.sectorBadge} &bull; Case Brief
             </span>
 
-            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
+            <h1 className="text-3xl sm:text-5xl lg:text-[56px] font-bold tracking-tight text-white leading-[1.12] font-manrope">
               {cs.title}
             </h1>
 
-            <p className="text-[#61aaff] text-base sm:text-lg font-medium leading-relaxed">
+            <p className="text-[#61aaff] text-base sm:text-lg font-medium leading-relaxed font-inter">
               {cs.subtitle}
             </p>
 
-            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+            <p className="text-[#bac1ca] text-sm sm:text-base leading-relaxed font-inter">
               {cs.summary}
             </p>
           </div>
