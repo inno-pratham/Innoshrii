@@ -1,0 +1,94 @@
+[
+  {
+    "id": "job-1",
+    "title": "Lead AI Systems Engineer",
+    "department": "Engineering",
+    "location": "Pune, Maharashtra (DS Ikon)",
+    "type": "Hybrid",
+    "experience": "5-8 Years",
+    "description": "Architect and deploy production AI/ML inference pipelines for real-time anomaly detection and telemetry clustering across hyperscale infrastructure.",
+    "responsibilities": [
+      "Design distributed time-series anomaly detection engines",
+      "Collaborate with IoT and BMS protocol engineers to ingest high-frequency data",
+      "Optimize model inference for edge and hybrid cloud execution",
+      "Mentor junior machine learning engineers"
+    ],
+    "requirements": [
+      "Strong proficiency in Python, PyTorch/TensorFlow, and FastAPI",
+      "Hands-on experience with time-series databases (TimescaleDB, ClickHouse, InfluxDB)",
+      "Understanding of industrial telemetry (Modbus, BACnet, MQTT) is a plus",
+      "B.Tech/M.Tech in Computer Science or related quantitative field"
+    ],
+    "status": "Active",
+    "postedAt": "2026-11-20"
+  },
+  {
+    "id": "job-2",
+    "title": "Senior Full Stack Engineer (Next.js & TypeScript)",
+    "department": "Engineering",
+    "location": "Pune, Maharashtra (DS Ikon)",
+    "type": "Full-Time",
+    "experience": "4-6 Years",
+    "description": "Build mission-critical control center dashboards, interactive floor-plan visualizations, and high-performance telemetry chart views for critical enterprise operators.",
+    "responsibilities": [
+      "Develop responsive, high-fidelity web applications with Next.js App Router and Tailwind CSS",
+      "Implement real-time WebSocket and SSE telemetry visualizers",
+      "Ensure sub-second UI responsiveness across datasets exceeding 100K data points",
+      "Participate in agile sprints and code reviews"
+    ],
+    "requirements": [
+      "Expert knowledge of React, Next.js, TypeScript, and modern state management",
+      "Deep understanding of SVG/Canvas charting (Chart.js, D3, or Canvas2D)",
+      "Familiarity with enterprise design systems and accessibility",
+      "Demonstrated ability to ship scalable SaaS products"
+    ],
+    "status": "Active",
+    "postedAt": "2026-11-18"
+  },
+  {
+    "id": "job-3",
+    "title": "DCIM & BMS Solutions Architect",
+    "department": "Operations",
+    "location": "Pune, Maharashtra / Client Sites",
+    "type": "Hybrid",
+    "experience": "6-10 Years",
+    "description": "Lead enterprise deployment architectures for STT, Nxtra, and Red Sea Global smart city infrastructure, integrating physical facility sensors with the ResilBiz platform.",
+    "responsibilities": [
+      "Liaise with client facility directors and instrumentation engineering teams",
+      "Author integration architecture specs across BMS, PLC, SCADA, and DCIM platforms",
+      "Supervise on-site commissioning and telemetry validation runs",
+      "Conduct technical training workshops for operational staff"
+    ],
+    "requirements": [
+      "Deep technical mastery of BMS systems (Schneider, Siemens, Honeywell, Johnson Controls)",
+      "Strong background in data centre cooling, UPS systems, and power distribution topologies",
+      "Clear communication skills for enterprise client presentations",
+      "Willingness to travel periodically to enterprise deployment sites"
+    ],
+    "status": "Active",
+    "postedAt": "2026-11-15"
+  },
+  {
+    "id": "job-4",
+    "title": "Product Manager - Enterprise SaaS",
+    "department": "Product",
+    "location": "Pune, Maharashtra",
+    "type": "Full-Time",
+    "experience": "4-7 Years",
+    "description": "Drive the roadmap for ResilBiz CBM and OEX modules, transforming complex operational requirements into intuitive enterprise workflows.",
+    "responsibilities": [
+      "Conduct in-depth user interviews with facility managers and chief engineers",
+      "Define PRDs, wireframes, and release criteria for upcoming platform features",
+      "Work closely with engineering and UI/UX designers to deliver high-impact releases",
+      "Analyze platform adoption metrics and customer feature requests"
+    ],
+    "requirements": [
+      "Proven track record managing B2B enterprise software or industrial IoT solutions",
+      "Strong analytical mindset and data-driven product prioritization skills",
+      "Exceptional written and oral communication capabilities",
+      "Technical background in engineering or computing is preferred"
+    ],
+    "status": "Active",
+    "postedAt": "2026-11-10"
+  }
+]

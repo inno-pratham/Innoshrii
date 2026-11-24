@@ -1,0 +1,68 @@
+{
+  "brand": {
+    "logo": "/assets/logo.svg",
+    "favicon": "/assets/favicon.ico"
+  },
+  "caseStudies": {
+    "hyperscaleDataCentres": {
+      "hero": "/assets/case-study-datacentre.jpg",
+      "alt": "Hyperscale Data Centre Server Hall Telemetry"
+    },
+    "industrialManufacturing": {
+      "hero": "/assets/capabilities-highway.png",
+      "alt": "Industrial Manufacturing Heavy Machinery Sensors"
+    },
+    "civilAirports": {
+      "hero": "/assets/capabilities-dashboard.png",
+      "alt": "International Civil Airport Terminal Management"
+    },
+    "megaprojects": {
+      "hero": "/assets/capabilities-building.png",
+      "alt": "Smart City Megaproject Integrated Command Control Centre"
+    },
+    "pharmaceuticals": {
+      "hero": "/assets/capabilities-code.png",
+      "alt": "Cleanroom & Cold Chain Pharmaceutical Telemetry"
+    }
+  },
+  "capabilities": {
+    "unifiedIntegration": {
+      "image": "/assets/capabilities-code.png",
+      "alt": "Unified Infrastructure Protocol Ingestion"
+    },
+    "aiPredictiveIntelligence": {
+      "image": "/assets/capabilities-ai.png",
+      "alt": "Physics-Informed Machine Learning & Predictive Maintenance"
+    },
+    "realtimeVisibility": {
+      "image": "/assets/capabilities-dashboard.png",
+      "alt": "Sub-Second Global SCADA Telemetry & 3D Digital Twin"
+    },
+    "closedLoopOptimization": {
+      "image": "/assets/capabilities-building.png",
+      "alt": "Autonomous Closed-Loop Supervisory Control"
+    }
+  },
+  "products": {
+    "wea": {
+      "dashboard": "/assets/dashboard-mockup.png",
+      "alt": "ResilBiz-AI Water Energy Air Analytics Dashboard"
+    },
+    "eam": {
+      "dashboard": "/assets/dashboard-mockup.png",
+      "alt": "Enterprise Asset Management Interface"
+    },
+    "cbm": {
+      "dashboard": "/assets/dashboard-mockup.png",
+      "alt": "Condition-Based Asset Monitoring"
+    },
+    "oex": {
+      "dashboard": "/assets/dashboard-mockup.png",
+      "alt": "Operational Excellence Supervisory View"
+    },
+    "growth": {
+      "dashboard": "/assets/dashboard-mockup.png",
+      "alt": "Multi-Tenant Enterprise Scaling Engine"
+    }
+  }
+}

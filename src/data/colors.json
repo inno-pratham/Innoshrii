@@ -1,0 +1,30 @@
+{
+  "brand": {
+    "primary": "#0066ff",
+    "primaryHover": "#0052cc",
+    "primaryLight": "#f0f7ff",
+    "accent": "#61aaff",
+    "darkNav": "#031723",
+    "darkHero": "#020d18",
+    "darkSurface": "#07131e",
+    "cardBg": "#0a192f"
+  },
+  "semantic": {
+    "success": "#10b981",
+    "warning": "#f59e0b",
+    "error": "#ef4444",
+    "info": "#3b82f6",
+    "whatsapp": "#25D366"
+  },
+  "text": {
+    "primaryDark": "#ffffff",
+    "mutedDark": "#94a3b8",
+    "primaryLight": "#0f172a",
+    "mutedLight": "#64748b"
+  },
+  "border": {
+    "darkSubtle": "rgba(255, 255, 255, 0.1)",
+    "darkMedium": "rgba(255, 255, 255, 0.2)",
+    "light": "#e2e8f0"
+  }
+}

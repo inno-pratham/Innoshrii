@@ -1,0 +1,228 @@
+[
+  {
+    "id": "integration",
+    "slug": "unified-infrastructure-integration",
+    "title": "Unified Infrastructure Integration",
+    "shortDesc": "Connect existing BMS, DCIM, IoT sensors, equipment and enterprise systems through standard communication protocols.",
+    "heroHeadline": "Protocol-Agnostic Telemetry Ingestion for Industrial & Facility Infrastructure",
+    "heroDescription": "Eliminate operational silos without expensive rip-and-replace retrofits. ResilBiz-AI natively bridges legacy building automation networks with modern high-throughput streaming architectures.",
+    "image": "/assets/capabilities-code.png",
+    "tags": ["System integration", "Multi-site connectivity", "BMS", "DCIM", "IoT"],
+    "keyFeatures": [
+      {
+        "title": "Native Multi-Protocol Ingestion",
+        "description": "Direct polling and event-driven listening across BACnet/IP, Modbus RTU/TCP, OPC UA, SNMP, and MQTT-SN simultaneously."
+      },
+      {
+        "title": "Non-Invasive Bus Tapping",
+        "description": "Connect safely to live RS-485 serial loops and industrial Ethernet networks without altering PLC programming or risking control interruptions."
+      },
+      {
+        "title": "Enterprise ERP & CMMS Sync",
+        "description": "Automated two-way synchronization with SAP PM, IBM Maximo, Oracle Maintenance, and Microsoft Dynamics 365."
+      },
+      {
+        "title": "Air-Gapped Sovereign Deployment",
+        "description": "Deploy on-premise on secure edge micro-servers or in private enterprise Kubernetes clusters without requiring external cloud connectivity."
+      }
+    ],
+    "protocolsAndStandards": [
+      "BACnet/IP (ANSI/ASHRAE 135)",
+      "Modbus RTU & TCP",
+      "OPC Unified Architecture (IEC 62541)",
+      "MQTT v3.1.1 / v5.0",
+      "SNMP v2c / v3",
+      "RESTful API & Webhooks"
+    ],
+    "operationalBenefits": [
+      { "metric": "< 50ms", "label": "Edge polling latency" },
+      { "metric": "100%", "label": "Backward compatibility with legacy BMS" },
+      { "metric": "Zero", "label": "Control network downtime during setup" }
+    ],
+    "architectureSteps": [
+      {
+        "number": "01",
+        "step": "Physical Layer Discovery",
+        "description": "Automated discovery of registers and telemetry objects across chiller controllers, transformers, and sub-meters."
+      },
+      {
+        "number": "02",
+        "step": "Semantic Normalization",
+        "description": "Tagging raw register values with standardized Project Haystack and Brick Schema metadata."
+      },
+      {
+        "number": "03",
+        "step": "Cryptographic Edge Forwarding",
+        "description": "TLS 1.3 encrypted batch transmission to time-series streaming analytics engines."
+      }
+    ]
+  },
+  {
+    "id": "ai",
+    "slug": "ai-predictive-intelligence",
+    "title": "AI & Predictive Intelligence",
+    "shortDesc": "Use AI/ML to identify anomalies, forecast demand, detect faults and generate actionable insights.",
+    "heroHeadline": "Physics-Informed Machine Learning for Mission-Critical Operations",
+    "heroDescription": "Move beyond static threshold alarms. ResilBiz-AI applies thermodynamic physical laws and deep learning to model multi-variable machine health and predict failures weeks before thermal damage occurs.",
+    "image": "/assets/capabilities-ai.png",
+    "tags": ["AI analytics", "Anomaly detection", "Forecasting", "Fault diagnosis"],
+    "keyFeatures": [
+      {
+        "title": "Multi-Variate Anomaly Detection",
+        "description": "Detects micro-deviations across pressure, current harmonics, and vibration that traditional SCADA threshold limits miss."
+      },
+      {
+        "title": "Thermodynamic Physics AI Models",
+        "description": "Applies first-principles thermodynamic models to calculate real-time chiller efficiency (kW/TR) and cooling coil heat exchange rates."
+      },
+      {
+        "title": "Predictive Failure Forecasting",
+        "description": "Provides 2 to 4 weeks early warning on bearing wear, impeller cavitation, refrigerant leakage, and compressor valve blow-by."
+      },
+      {
+        "title": "Root Cause Diagnostic Trees",
+        "description": "Automatically correlates cascading electrical and thermal alarms into a single actionable diagnostic ticket with guided remediation."
+      }
+    ],
+    "protocolsAndStandards": [
+      "Physics-Informed Neural Networks (PINNs)",
+      "Time-Series Transformer Architectures",
+      "ISO 13374 Condition Monitoring Standards",
+      "ASHRAE Guideline 36 Control Sequences"
+    ],
+    "operationalBenefits": [
+      { "metric": "2-4 Weeks", "label": "Early warning on mechanical breakdown" },
+      { "metric": "94.8%", "label": "Diagnostic precision on fault isolation" },
+      { "metric": "70%", "label": "Reduction in false nuisance alarms" }
+    ],
+    "architectureSteps": [
+      {
+        "number": "01",
+        "step": "Continuous Feature Extraction",
+        "description": "Computes rolling statistical moments, FFT spectral power, and thermal delta gradients on incoming sensor telemetry."
+      },
+      {
+        "number": "02",
+        "step": "Model Inference at Edge & Cloud",
+        "description": "Runs lightweight ONNX models on local edge micro-gateways for sub-second safety checks."
+      },
+      {
+        "number": "03",
+        "step": "Adaptive Feedback Learning",
+        "description": "Continuously tunes model weights using verified technician work order outcomes."
+      }
+    ]
+  },
+  {
+    "id": "visibility",
+    "slug": "real-time-operational-visibility",
+    "title": "Real-Time Operational Visibility",
+    "shortDesc": "Monitor all critical systems across single or multiple facilities from a single operational pane.",
+    "heroHeadline": "Sub-Second Global SCADA Telemetry & 3D Digital Twin",
+    "heroDescription": "Replace fragmented SCADA screens and disparate vendor interfaces with a unified high-resolution digital cockpit that scales from single machine diagnostics to continental enterprise fleets.",
+    "image": "/assets/capabilities-dashboard.png",
+    "tags": ["Real-time monitoring", "Digital twin", "Multi-site dashboard", "Single pane of glass"],
+    "keyFeatures": [
+      {
+        "title": "Interactive 3D Facility Digital Twins",
+        "description": "Navigate BIM-derived spatial representations with real-time temperature, airflow, and occupancy heatmaps layered on floor plans."
+      },
+      {
+        "title": "Custom Role-Based Command Views",
+        "description": "Tailored interfaces for executive sustainability officers, plant maintenance engineers, and dispatch operators."
+      },
+      {
+        "title": "Sub-Second Telemetry Streaming",
+        "description": "WebSockets and gRPC-web streams push 20,000+ data points per screen without lag or browser freezing."
+      },
+      {
+        "title": "Automated Multi-Site Rollups",
+        "description": "Compare PUE, energy intensity, and carbon footprints across global facilities on a single interactive world map."
+      }
+    ],
+    "protocolsAndStandards": [
+      "WebSockets & gRPC Streaming",
+      "Three.js / WebGL 3D Spatial Rendering",
+      "OpenTelemetry Observability Framework",
+      "Role-Based Access Control (RBAC) & SAML SSO"
+    ],
+    "operationalBenefits": [
+      { "metric": "< 250ms", "label": "Global screen refresh latency" },
+      { "metric": "20,000+", "label": "Data points per screen" },
+      { "metric": "100%", "label": "Audit-logged operator actions" }
+    ],
+    "architectureSteps": [
+      {
+        "number": "01",
+        "step": "High-Throughput Ingestion Bus",
+        "description": "Kafka-backed message brokers process millions of incoming time-series telemetry events per minute."
+      },
+      {
+        "number": "02",
+        "step": "In-Memory State Synchronization",
+        "description": "Redis cluster maintains current operational state for instantaneous dashboard loads."
+      },
+      {
+        "number": "03",
+        "step": "Adaptive Spatial Rendering",
+        "description": "Level-of-detail (LOD) 3D engine selectively streams high-poly models based on viewport zoom."
+      }
+    ]
+  },
+  {
+    "id": "optimization",
+    "slug": "autonomous-closed-loop-optimization",
+    "title": "Autonomous Closed-Loop Optimization",
+    "shortDesc": "Automate controls, optimize setpoints dynamically, and execute supervisory directives safely.",
+    "heroHeadline": "Safe Supervisory Setpoint Tuning & Peak Energy Demand Shaving",
+    "heroDescription": "Transform passive monitoring into self-optimizing operations. ResilBiz-AI continuously calculates optimal chiller water temperatures, pump speeds, and air handler static pressures and writes them back safely.",
+    "image": "/assets/capabilities-building.png",
+    "tags": ["Autonomous control", "Dynamic setpoints", "Peak demand shaving", "Energy efficiency"],
+    "keyFeatures": [
+      {
+        "title": "Closed-Loop Setpoint Modulation",
+        "description": "Dynamically adjusts chilled water supply temperature and condenser water flow based on wet-bulb ambient conditions."
+      },
+      {
+        "title": "Predictive Pre-Cooling & Demand Shaving",
+        "description": "Utilizes building thermal mass and weather forecasts to shift cooling loads away from expensive peak tariff time windows."
+      },
+      {
+        "title": "Multi-Layer Safety Interlocks",
+        "description": "Hard-coded hardware guardrails and fallback states ensure AI adjustments never violate equipment manufacturer operating boundaries."
+      },
+      {
+        "title": "Human-in-the-Loop Supervisory Mode",
+        "description": "Choose between advisory recommendations requiring operator sign-off or autonomous execution within strict bounded bounds."
+      }
+    ],
+    "protocolsAndStandards": [
+      "Model Predictive Control (MPC)",
+      "ASHRAE 90.1 Energy Standard Conformance",
+      "Hardware Heartbeat & Dead-Man Interlocks",
+      "ISO 50001 Automated Carbon Verification"
+    ],
+    "operationalBenefits": [
+      { "metric": "12-24%", "label": "Average cooling energy reduction" },
+      { "metric": "100%", "label": "Fail-safe hardware override adherence" },
+      { "metric": "< 8 Months", "label": "Capital investment payback period" }
+    ],
+    "architectureSteps": [
+      {
+        "number": "01",
+        "step": "Boundary & Constraint Verification",
+        "description": "Validates proposed setpoints against ASHRAE guidelines and manufacturer chiller operating envelopes."
+      },
+      {
+        "number": "02",
+        "step": "Cryptographic BACnet Writeback",
+        "description": "Issues prioritized analog output writes with automated rollback on lost heartbeat."
+      },
+      {
+        "number": "03",
+        "step": "Continuous Verification of Savings",
+        "description": "Measures real-time delta between AI-optimized baseline and international IPMVP Option B/C standards."
+      }
+    ]
+  }
+]

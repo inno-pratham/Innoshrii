@@ -1,0 +1,186 @@
+{
+  "site": {
+    "name": "InnoShri",
+    "tagline": "Next-Generation Autonomous Infrastructure & Predictive Operations Platform",
+    "copyright": "© 2023-2026 Innoshri Pvt. Ltd. All rights reserved.",
+    "phone": "+91 999999999",
+    "email": "contact.us@innoshri.com",
+    "address": "DS Ikon, 4th Floor, Laxman Nagar, Baner, Pune 411045, Maharashtra, India"
+  },
+  "navigation": {
+    "products": [
+      {
+        "name": "ResilBiz-AI WEA",
+        "description": "Water, Energy & Air operational efficiency analytics.",
+        "href": "/products/wea",
+        "badge": "Core Platform"
+      },
+      {
+        "name": "ResilBiz-AI EAM",
+        "description": "Enterprise Asset Management & digital lifecycle registry.",
+        "href": "/products/eam",
+        "badge": "Asset Intelligence"
+      },
+      {
+        "name": "ResilBiz-AI CBM",
+        "description": "Condition-Based Monitoring & predictive vibration telemetry.",
+        "href": "/products/cbm",
+        "badge": "Predictive ML"
+      },
+      {
+        "name": "ResilBiz-AI OEX",
+        "description": "Operational Excellence with closed-loop process automation.",
+        "href": "/products/oex",
+        "badge": "Automation"
+      },
+      {
+        "name": "ResilBiz-AI Growth",
+        "description": "Scalable multi-tenant infrastructure scaling framework.",
+        "href": "/products/growth",
+        "badge": "Enterprise Scale"
+      }
+    ],
+    "solutions": [
+      {
+        "name": "Platform Capabilities",
+        "description": "Hardware-agnostic protocol ingestion and closed-loop control.",
+        "href": "/capabilities",
+        "badge": "Architecture"
+      },
+      {
+        "name": "Platform Advantages",
+        "description": "Why mission-critical facilities choose ResilBiz-AI.",
+        "href": "/#advantages",
+        "badge": "Advantages"
+      }
+    ],
+    "company": [
+      {
+        "name": "About InnoShri",
+        "description": "Mission, leadership & Pune R&D deep-tech centre.",
+        "href": "/about",
+        "badge": "Company"
+      },
+      {
+        "name": "Case Studies",
+        "description": "Verified enterprise deployments & quantifiable ROI.",
+        "href": "/case-studies",
+        "badge": "Proven Results"
+      },
+      {
+        "name": "Careers",
+        "description": "Find opportunities to engineer critical infrastructure AI.",
+        "href": "/careers",
+        "badge": "We're Hiring"
+      },
+      {
+        "name": "Our Deployment",
+        "description": "Explore where our autonomous solutions are deployed.",
+        "href": "/#deployments",
+        "badge": "Live Systems"
+      },
+      {
+        "name": "Global Presence",
+        "description": "Discover our international operations and footprints.",
+        "href": "/#global",
+        "badge": "Worldwide"
+      }
+    ]
+  },
+  "aboutPage": {
+    "badge": "About InnoShri Technologies",
+    "headline": "Engineering Physics-Informed Intelligence for Mission-Critical Infrastructure",
+    "subheadline": "We unite legacy building management systems, industrial SCADA, and edge AI to eliminate unplanned outages, slash carbon footprints, and automate facility efficiency.",
+    "stats": [
+      { "value": "120+", "label": "Airports & Facilities Monitored" },
+      { "value": "500,000+", "label": "Live Telemetry Sensor Feeds" },
+      { "value": "18.2%", "label": "Average Verified Energy Conserved" },
+      { "value": "99.99%", "label": "Platform Reliability SLA" }
+    ],
+    "mission": {
+      "title": "Our Engineering Mission",
+      "statement": "Critical infrastructure—from hyperscale server halls to international passenger terminals—powers modern civilization. Traditional BMS and DCIM systems are passive, fragmented, and alarm-fatigued. InnoShri builds ResilBiz-AI to provide sovereign, self-optimizing closed-loop control that prevents equipment breakdown weeks before thermal or electrical stress occurs."
+    },
+    "lab": {
+      "title": "Pune Deep-Tech R&D Centre",
+      "location": "DS Ikon, Baner, Pune, Maharashtra",
+      "description": "Our state-of-the-art facility features physical hardware loop testing benches, chiller simulation chambers, RS-485 bus protocol taps, and isolated sovereign edge testbeds ensuring zero-day hardware compatibility before on-site deployment."
+    },
+    "leadership": [
+      {
+        "name": "Prathamesh Raut",
+        "role": "Managing Director & Chief Executive Officer",
+        "bio": "15+ years leading enterprise OT/IT convergence, critical infrastructure automation, and international industrial megaprojects.",
+        "initial": "PR"
+      },
+      {
+        "name": "Dr. Arvind Kulkarni",
+        "role": "Chief Technology Officer & Head of AI",
+        "bio": "Former senior researcher in thermodynamic modeling and time-series sensor intelligence with multiple publications in predictive machine learning.",
+        "initial": "AK"
+      },
+      {
+        "name": "Sneha Deshmukh",
+        "role": "VP, Industrial Systems & Engineering",
+        "bio": "Specializes in SCADA/BMS protocol translation (BACnet, Modbus, OPC UA) and zero-downtime brownfield infrastructure deployment.",
+        "initial": "SD"
+      },
+      {
+        "name": "Rajesh Iyer",
+        "role": "Director of Enterprise Client Solutions",
+        "bio": "Oversees enterprise deployment architecture and SLAs across hyperscale data centres, civil aviation, and pharmaceutical sites.",
+        "initial": "RI"
+      }
+    ],
+    "values": [
+      {
+        "title": "Physics-First Intelligence",
+        "description": "We reject black-box AI. Our algorithms combine thermodynamic laws and mechanical engineering principles with deep learning to ensure 100% explainable, reliable decisions."
+      },
+      {
+        "title": "Zero-Downtime Non-Invasive Deployment",
+        "description": "Critical facilities cannot pause. ResilBiz-AI connects overlay sensors and native OT bus taps without disrupting live chillers, generators, or control loops."
+      },
+      {
+        "title": "Air-Gapped Sovereign Security",
+        "description": "Every byte of your operational telemetry stays under your sovereignty. We support air-gapped on-premise Kubernetes clusters alongside ISO 27001 and IEC 62443 standards."
+      },
+      {
+        "title": "Verifiable Economics & Carbon Abatement",
+        "description": "We measure our success in raw megawatts conserved, chiller operating hours extended, and audit compliance guaranteed on day one."
+      }
+    ]
+  },
+  "footer": {
+    "sections": [
+      {
+        "title": "COMPANY",
+        "links": [
+          { "name": "About Us", "href": "/about" },
+          { "name": "Case Studies", "href": "/case-studies" },
+          { "name": "Capabilities", "href": "/capabilities" },
+          { "name": "Careers", "href": "/careers" },
+          { "name": "Deployments", "href": "/#deployments" }
+        ]
+      },
+      {
+        "title": "PRODUCTS",
+        "links": [
+          { "name": "ResilBiz-AI WEA", "href": "/products/wea" },
+          { "name": "ResilBiz-AI EAM", "href": "/products/eam" },
+          { "name": "ResilBiz-AI CBM", "href": "/products/cbm" },
+          { "name": "ResilBiz-AI OEX", "href": "/products/oex" },
+          { "name": "ResilBiz-AI Growth", "href": "/products/growth" }
+        ]
+      },
+      {
+        "title": "LEGAL & POLICIES",
+        "links": [
+          { "name": "Privacy Policy", "href": "/privacy-policy" },
+          { "name": "Terms of Service", "href": "/terms-of-service" },
+          { "name": "Compliance", "href": "/security-compliance" }
+        ]
+      }
+    ]
+  }
+}

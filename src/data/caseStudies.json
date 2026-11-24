@@ -1,0 +1,272 @@
+[
+  {
+    "id": "cs-1",
+    "slug": "hyperscale-data-centres",
+    "sectorBadge": "DATA CENTRES",
+    "category": "Data Centres",
+    "title": "Centralised Intelligence for Hyperscale Data Centres",
+    "subtitle": "PUE Optimization & Multi-Facility DCIM Telemetry at STT and Nxtra",
+    "summary": "Delivering unified real-time monitoring across 20,000+ data points per screen, optimizing chiller loops, CRAC setpoints, and electrical distribution for hyperscale colocation facilities.",
+    "client": "STT GDC & Nxtra by Airtel",
+    "location": "Pan-India & Global Locations",
+    "heroImage": "/assets/case-study-datacentre.jpg",
+    "primaryMetric": {
+      "value": "20,000+",
+      "label": "Data points managed per screen in real-time"
+    },
+    "metrics": [
+      {
+        "value": "1.14 PUE",
+        "label": "Power Usage Effectiveness",
+        "detail": "Down from 1.28 baseline through dynamic chiller sequencing"
+      },
+      {
+        "value": "16.4%",
+        "label": "Annual HVAC Energy Savings",
+        "detail": "Automated delta-T optimization across chilled water loops"
+      },
+      {
+        "value": "0 Min",
+        "label": "Unplanned Thermal Outages",
+        "detail": "100% predictive thermal hotspot prevention across 12 months"
+      }
+    ],
+    "challenge": [
+      "Operating high-density server halls (10kW - 25kW per rack) led to localized hotspot emergencies requiring extreme overcooling.",
+      "Fragmented BMS from different hardware vendors (Siemens, Schneider, Honeywell) made global cross-facility correlation impossible.",
+      "Manual chiller plant sequencing resulted in low Delta-T syndrome and significant wasted chiller compressor power."
+    ],
+    "solution": [
+      "Deployed ResilBiz-AI overlay gateway taps capturing 1-second temperature and static pressure feeds directly from CRAC units.",
+      "Trained physics-informed AI models on airflow dynamics to adjust fan speeds dynamically based on server load surges.",
+      "Implemented closed-loop setpoint advisory alerting operators 45 minutes before thermal excursions could breach ASHRAE guidelines."
+    ],
+    "results": [
+      "Achieved average PUE of 1.14 across summer months in tropical ambient conditions.",
+      "Conserved over 3.2 GWh of electrical energy across the initial 12 months of deployment.",
+      "Automated ISO 50001 energy compliance reports delivered daily to corporate sustainability officers."
+    ],
+    "quote": {
+      "text": "ResilBiz-AI gave our operations team sub-second visibility into thermal dynamics that traditional DCIM suites couldn't touch. We cut chiller power without a single rack SLA breach.",
+      "author": "Senior Director of Infrastructure",
+      "role": "STT Global Data Centres"
+    },
+    "productsUsed": ["ResilBiz-AI WEA", "ResilBiz-AI CBM"]
+  },
+  {
+    "id": "cs-2",
+    "slug": "industrial-manufacturing",
+    "sectorBadge": "HEAVY INDUSTRY & DISCRETE MANUFACTURING",
+    "category": "Industry",
+    "title": "Predictive Asset Health & Load Balancing for Manufacturing",
+    "subtitle": "Eliminating Unplanned Mechanical Outages Across Assembly Plants",
+    "summary": "Continuous sensor telemetry for industrial chiller loops, compressor banks, and stamping presses to prevent catastrophic mechanical failure.",
+    "client": "Industrial Automotive & Machinery Campuses",
+    "location": "Pune & Chennai Industrial Corridors",
+    "heroImage": "/assets/capabilities-highway.png",
+    "primaryMetric": {
+      "value": "42%",
+      "label": "Reduction in Unscheduled Machine Downtime"
+    },
+    "metrics": [
+      {
+        "value": "42%",
+        "label": "Unscheduled Downtime Cut",
+        "detail": "Early detection of vibration anomalies and bearing degradation"
+      },
+      {
+        "value": "₹1.8 Cr",
+        "label": "Annual Avoided Maintenance Costs",
+        "detail": "Eliminated catastrophic stator burnouts on heavy induction motors"
+      },
+      {
+        "value": "99.8%",
+        "label": "Asset Fleet Availability",
+        "detail": "Consistent run-time adherence across continuous production shifts"
+      }
+    ],
+    "challenge": [
+      "Frequent sudden motor failures on compressed air systems halted continuous robotic assembly lines.",
+      "Reactive maintenance led to expensive emergency part expedited freight and overtime contractor billing.",
+      "Facility engineers had zero insight into electrical harmonic distortion causing hidden insulation wear."
+    ],
+    "solution": [
+      "Installed high-frequency IoT acoustic and current transformers connected via Modbus to edge gateways.",
+      "Utilized ResilBiz-AI CBM (Condition-Based Monitoring) algorithms to profile healthy baseline spectral signatures.",
+      "Automated work order creation in enterprise ERP upon detection of stage-2 bearing wear."
+    ],
+    "results": [
+      "Zero unplanned line stoppages over a 14-month production run across 6 plants.",
+      "Extended mean time between failures (MTBF) on critical cooling water pumps by 38%.",
+      "Standardized maintenance workflows across 4 manufacturing sites with single-pane visibility."
+    ],
+    "quote": {
+      "text": "Predictive CBM changed our maintenance culture from fire-fighting to surgical precision. We know about motor failures 3 weeks before they actually happen.",
+      "author": "VP of Manufacturing Operations",
+      "role": "Tier-1 Automotive Component Manufacturer"
+    },
+    "productsUsed": ["ResilBiz-AI EAM", "ResilBiz-AI CBM"]
+  },
+  {
+    "id": "cs-3",
+    "slug": "civil-airports",
+    "sectorBadge": "CIVIL AVIATION & AIRPORTS",
+    "category": "Aviation",
+    "title": "Airport Operations & Terminal HVAC Optimization",
+    "subtitle": "Dynamic Passenger Comfort & Power Demand Shaving",
+    "summary": "Optimizing indoor air quality, thermal comfort, and peak electrical demand across massive passenger terminals handling millions of travelers.",
+    "client": "International Airport Terminals (Adani & GMR Hubs)",
+    "location": "Major Metropolitan Hubs, India",
+    "heroImage": "/assets/capabilities-dashboard.png",
+    "primaryMetric": {
+      "value": "18.2%",
+      "label": "Peak Demand KW Reduction"
+    },
+    "metrics": [
+      {
+        "value": "18.2%",
+        "label": "Peak Demand Power Shaved",
+        "detail": "Intelligent pre-cooling synced with flight arrival schedules"
+      },
+      {
+        "value": "99.4%",
+        "label": "Passenger Comfort SLA Met",
+        "detail": "Consistent 23°C ± 0.5°C maintained across all departure gates"
+      },
+      {
+        "value": "850 Tonnes",
+        "label": "Annual CO2 Emissions Abated",
+        "detail": "Verified GHG protocol scope-2 carbon reduction"
+      }
+    ],
+    "challenge": [
+      "Severe thermal fluctuations inside departure gates during concurrent wide-body flight boarding.",
+      "Excessive utility peak demand penalties caused by simultaneous chiller startup during mid-day heat.",
+      "Strict airport regulatory mandates for fresh air ventilation (ASHRAE 62.1) without spiking energy bills."
+    ],
+    "solution": [
+      "Integrated flight schedule API directly with ResilBiz-AI HVAC supervisory control engine.",
+      "Automated dynamic precooling of boarding zones 30 minutes before passenger surges arrive.",
+      "Modulated variable air volume (VAV) dampers based on real-time CO2 and occupancy sensor feeds."
+    ],
+    "results": [
+      "Shaved 1.4 MW of peak electrical demand during critical afternoon tariff hours.",
+      "Complied with ACI Airport Carbon Accreditation Level 4 requirements.",
+      "Achieved 98.7% positive customer satisfaction ratings on terminal climate comfort."
+    ],
+    "quote": {
+      "text": "Syncing our HVAC operations with real-time flight telemetry was a game-changer. We deliver flawless passenger comfort while drastically lowering our peak energy costs.",
+      "author": "Chief Operating Officer",
+      "role": "International Airport Operator"
+    },
+    "productsUsed": ["ResilBiz-AI WEA", "ResilBiz-AI OEX"]
+  },
+  {
+    "id": "cs-4",
+    "slug": "megaprojects",
+    "sectorBadge": "SMART CITIES & MEGAPROJECTS",
+    "category": "Smart Cities",
+    "title": "Megaproject Smart Infrastructure Automation",
+    "subtitle": "Unified Command & Control for Mixed-Use Districts",
+    "summary": "Centralized energy and utility management across millions of square feet of commercial, retail, and transit infrastructure.",
+    "client": "Smart City Megaproject Development",
+    "location": "Gulf Cooperation Council & Western India",
+    "heroImage": "/assets/capabilities-building.png",
+    "primaryMetric": {
+      "value": "100%",
+      "label": "District Telemetry Integrated Under Single Pane"
+    },
+    "metrics": [
+      {
+        "value": "100%",
+        "label": "District Integration",
+        "detail": "5 distinct building management protocols unified without downtime"
+      },
+      {
+        "value": "22.5%",
+        "label": "District Water Recycling Efficiency",
+        "detail": "Closed-loop sewage treatment plant (STP) and greywater optimization"
+      },
+      {
+        "value": "Sub-Second",
+        "label": "Command Latency",
+        "detail": "Real-time dispatch across 12 distributed substation nodes"
+      }
+    ],
+    "challenge": [
+      "Multiple real estate towers built by different contractors with conflicting proprietary control systems.",
+      "Decentralized operations team lacking global visibility over utility consumption and leakage.",
+      "Complex cross-tenant billing for chilled water and electricity requiring manual meter reconciliation."
+    ],
+    "solution": [
+      "Deployed ResilBiz-AI Unified Integration Layer over existing BACnet/IP and OPC UA networks.",
+      "Implemented automated tenant billing portal with revenue-grade metering validation.",
+      "Built multi-site 3D digital twin dashboard for city management executive command center."
+    ],
+    "results": [
+      "Eliminated 100% of billing disputes through cryptographic audit logs of meter consumption.",
+      "Identified and repaired major underground chilled water loop leakage within 48 hours of go-live.",
+      "Achieved LEED Platinum district certification ahead of projected schedule."
+    ],
+    "quote": {
+      "text": "ResilBiz-AI provided the digital backbone our smart district needed. It unified 14 different building management systems into one seamless executive operational view.",
+      "author": "Head of Smart Infrastructure",
+      "role": "Megaproject Authority"
+    },
+    "productsUsed": ["ResilBiz-AI Growth", "ResilBiz-AI WEA", "ResilBiz-AI OEX"]
+  },
+  {
+    "id": "cs-5",
+    "slug": "sterile-cold-chain-cleanrooms",
+    "sectorBadge": "PHARMACEUTICALS & HEALTHCARE",
+    "category": "Pharma",
+    "title": "Sterile Cold Chain & Cleanroom Environmental Monitoring",
+    "subtitle": "US FDA 21 CFR Part 11 Compliant Environmental Assurance",
+    "summary": "Audit-proof real-time environmental monitoring for critical biologics storage, cleanroom pressure cascades, and pharmaceutical manufacturing lines.",
+    "client": "Global Biopharmaceutical Formulations Campus",
+    "location": "Hyderabad Genome Valley & Ahmedabad Pharma Cluster",
+    "heroImage": "/assets/capabilities-code.png",
+    "primaryMetric": {
+      "value": "0 Excursions",
+      "label": "Unreported Temperature or Differential Pressure Breaches"
+    },
+    "metrics": [
+      {
+        "value": "100%",
+        "label": "21 CFR Part 11 Compliance",
+        "detail": "Immutable audit trails and cryptographic electronic signatures"
+      },
+      {
+        "value": "±0.1°C",
+        "label": "Cold Storage Precision",
+        "detail": "Ultra-precise stability tracking for deep freeze (-80°C) repositories"
+      },
+      {
+        "value": "0 Spoiled",
+        "label": "Biologics Batches",
+        "detail": "100% batch integrity maintained across continuous 3-year operations"
+      }
+    ],
+    "challenge": [
+      "Manual paper temperature logging in walk-in stability chambers was prone to human recording error.",
+      "Cleanroom positive pressure cascades would fail during HVAC filter loading without early warning.",
+      "Stringent international regulatory inspections demanded verifiable digital audit trails with zero tampering."
+    ],
+    "solution": [
+      "Deployed calibrated NIST-traceable wireless sensors with redundant edge storage buffers.",
+      "Configured automated multi-tier SMS/email escalation cascades to quality managers upon threshold deviations.",
+      "Implemented immutable time-stamped digital reporting conforming directly to US FDA standards."
+    ],
+    "results": [
+      "Successfully cleared consecutive FDA and WHO regulatory inspections with zero environmental observations.",
+      "Saved an estimated ₹4.5 Cr in potential batch loss through early compressor failure detection.",
+      "Reduced regulatory compliance reporting preparation time from 5 days to 2 minutes."
+    ],
+    "quote": {
+      "text": "In biopharma, a single degree deviation can spoil an entire year's formulation batch. ResilBiz-AI ensures audit-proof compliance and absolute peace of mind.",
+      "author": "Senior VP of Quality & Regulatory Affairs",
+      "role": "Biologics Manufacturing Group"
+    },
+    "productsUsed": ["ResilBiz-AI WEA", "ResilBiz-AI CBM"]
+  }
+]

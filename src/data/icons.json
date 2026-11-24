@@ -1,0 +1,37 @@
+{
+  "social": [
+    {
+      "name": "Instagram",
+      "href": "https://instagram.com",
+      "ariaLabel": "Follow InnoShri on Instagram"
+    },
+    {
+      "name": "LinkedIn",
+      "href": "https://linkedin.com",
+      "ariaLabel": "Follow InnoShri on LinkedIn"
+    },
+    {
+      "name": "X",
+      "href": "https://twitter.com",
+      "ariaLabel": "Follow InnoShri on X"
+    },
+    {
+      "name": "Facebook",
+      "href": "https://facebook.com",
+      "ariaLabel": "Follow InnoShri on Facebook"
+    }
+  ],
+  "categories": {
+    "dataCentres": "Server",
+    "aviation": "Plane",
+    "manufacturing": "Factory",
+    "smartCities": "Building2",
+    "pharma": "ShieldAlert"
+  },
+  "capabilities": {
+    "integration": "Layers",
+    "ai": "Cpu",
+    "visibility": "Gauge",
+    "optimization": "Zap"
+  }
+}
