@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     canonical: "https://innoshri.com",
   },
   title: {
-    default: "InnoShri Technologies | ResilBiz-AI Enterprise Platform | Siemens Partner",
+    default: "InnoShri Technologies | ResilBiz-AI Enterprise Platform",
     template: "%s | InnoShri Technologies",
   },
   description:
@@ -85,9 +85,9 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://innoshri.com",
-    title: "InnoShri Technologies | ResilBiz-AI Enterprise Platform | Siemens Partner",
+    title: "InnoShri Technologies | ResilBiz-AI Enterprise Platform",
     description:
-      "Autonomous intelligence, predictive maintenance, and closed-loop automation for mission-critical infrastructure facilities. Official Siemens Ecosystem Partner.",
+      "Autonomous intelligence, predictive maintenance, and closed-loop automation for mission-critical infrastructure facilities.",
     siteName: "InnoShri Technologies",
     images: [
       {
@@ -100,9 +100,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "InnoShri | ResilBiz-AI Infrastructure Intelligence | Siemens Partner",
+    title: "InnoShri | ResilBiz-AI Infrastructure Intelligence",
     description:
-      "AI predictive maintenance and energy optimization for data centers, airports, and smart cities. Siemens Ecosystem Partner.",
+      "AI predictive maintenance and energy optimization for data centers, airports, and smart cities.",
     images: ["/assets/capabilities-ai.png"],
     creator: "@innoshri",
   },

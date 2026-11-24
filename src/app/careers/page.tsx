@@ -23,101 +23,8 @@ interface JobOpening {
   updated_at?: string;
 }
 
-const DEFAULT_JOBS: JobOpening[] = [
-  {
-    slug: "senior-ai-ml-engineer",
-    title: "Senior AI/ML Engineer",
-    department: "Engineering",
-    location: "Pune, India (Hybrid)",
-    type: "Full-Time",
-    experience: "Senior-Role (4-7 Years)",
-    description:
-      "Build and deploy machine learning models for predictive maintenance, anomaly detection, and energy optimization across our ResilBiz-AI platform. Work directly with industrial telemetry from data centres, airports, and pharmaceutical cleanrooms.",
-    responsibilities: [
-      "Train and optimize physics-informed neural networks for thermodynamic modeling",
-      "Architect and scale distributed time-series anomaly detection engines",
-      "Collaborate with IoT and SCADA protocol engineers to ingest high-frequency sensor streams",
-    ],
-    requirements: [
-      "4+ years building production ML systems with Python, PyTorch or TensorFlow",
-      "Hands-on experience with time-series data and streaming telemetry",
-      "Experience with time-series databases (TimescaleDB, ClickHouse, or InfluxDB)",
-    ],
-    benefits: [
-      "Competitive compensation package & equity options",
-      "Comprehensive family medical insurance coverage",
-      "Flexible hybrid work environment (Baner, Pune)",
-    ],
-    apply_url: null,
-    apply_email: "careers@innoshri.com",
-    closes_at: null,
-    posted_at: "2026-11-20T10:00:00Z",
-    updated_at: "2026-11-20T10:00:00Z",
-  },
-  {
-    slug: "senior-full-stack-engineer",
-    title: "Senior Full Stack Engineer (Next.js & TypeScript)",
-    department: "Engineering",
-    location: "Pune, India (DS Ikon)",
-    type: "Full-Time",
-    experience: "4-6 Years",
-    description:
-      "Build mission-critical control center dashboards, interactive facility floor plans, and real-time telemetry visualizers for enterprise facility operators.",
-    responsibilities: [
-      "Develop responsive, high-fidelity web applications with Next.js App Router and Tailwind CSS",
-      "Implement real-time WebSocket and SSE telemetry visualizers",
-      "Ensure sub-second UI responsiveness across high-volume sensor datasets",
-    ],
-    requirements: [
-      "Expert knowledge of React, Next.js, TypeScript, and modern state management",
-      "Deep understanding of SVG/Canvas charting (Chart.js, D3, or Canvas2D)",
-      "Familiarity with enterprise design systems and web accessibility",
-    ],
-    benefits: [
-      "Competitive compensation & performance incentives",
-      "Comprehensive family health insurance",
-      "High-spec engineering hardware (MacBook Pro / Linux workstation)",
-    ],
-    apply_url: null,
-    apply_email: "careers@innoshri.com",
-    closes_at: null,
-    posted_at: "2026-11-18T10:00:00Z",
-    updated_at: "2026-11-18T10:00:00Z",
-  },
-  {
-    slug: "dcim-bms-solutions-architect",
-    title: "DCIM & BMS Solutions Architect",
-    department: "Solutions & Pre-Sales",
-    location: "Pune / Hyderabad",
-    type: "Full-Time",
-    experience: "6-10 Years",
-    description:
-      "Bridge hardware-software integration for enterprise clients deploying ResilBiz-AI across tier-IV server halls and pharmaceutical manufacturing facilities.",
-    responsibilities: [
-      "Design zero-downtime gateway tap architectures for Modbus, BACnet, and OPC-UA networks",
-      "Conduct technical discovery with enterprise CTOs and critical facility heads",
-      "Validate telemetry accuracy and closed-loop control safety boundaries",
-    ],
-    requirements: [
-      "6+ years in industrial automation, BMS engineering, or data centre facilities management",
-      "Deep hands-on experience with Schneider EcoStruxure, Siemens Desigo, or Honeywell EBI",
-      "Working familiarity with RESTful APIs, MQTT gateways, and edge compute runtimes",
-    ],
-    benefits: [
-      "Senior leadership exposure and high-impact enterprise deliverables",
-      "Performance-based bonus incentives",
-      "International client site travel opportunities",
-    ],
-    apply_url: null,
-    apply_email: "careers@innoshri.com",
-    closes_at: null,
-    posted_at: "2026-11-15T10:00:00Z",
-    updated_at: "2026-11-15T10:00:00Z",
-  },
-];
-
 export default function CareersPage() {
-  const [jobs, setJobs] = useState<JobOpening[]>(DEFAULT_JOBS);
+  const [jobs, setJobs] = useState<JobOpening[]>([]);
   const [loading, setLoading] = useState(true);
   const [expandedSlug, setExpandedSlug] = useState<string | null>(null);
 
@@ -129,15 +36,13 @@ export default function CareersPage() {
       })
       .then((data) => {
         if (data && Array.isArray(data.items)) {
-          if (data.items.length > 0) {
-            setJobs(data.items);
-          }
-        } else if (Array.isArray(data) && data.length > 0) {
+          setJobs(data.items);
+        } else if (Array.isArray(data)) {
           setJobs(data);
         }
       })
       .catch((err) => {
-        console.warn("Using default active roles:", err);
+        console.warn("Error fetching live jobs:", err);
       })
       .finally(() => setLoading(false));
   }, []);

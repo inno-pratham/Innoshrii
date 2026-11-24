@@ -47,8 +47,8 @@ export async function generateMetadata({
   const heroTitle = product.heroTitle || product.name;
 
   return {
-    title: `ResilBiz-AI ${product.code} - ${heroTitle} | InnoShri Technologies | Siemens Partner`,
-    description: `${heroTitle}. ${product.shortDesc} InnoShri Technologies is an official Siemens Ecosystem Partner.`,
+    title: `ResilBiz-AI ${product.code} - ${heroTitle} | InnoShri Technologies`,
+    description: `${heroTitle}. ${product.shortDesc}`,
     alternates: {
       canonical: `https://innoshri.com/products/${slug}`,
     },

@@ -30,34 +30,11 @@ interface JobDetail {
   benefits: string;
 }
 
-const DEFAULT_JOB: JobDetail = {
-  id: "1",
-  slug: "senior-ai-ml-engineer",
-  title: "Senior AI/ML Engineer",
-  department: "Engineering",
-  location: "Pune, India (Hybrid)",
-  type: "Full-time",
-  experience: "Senior-Role",
-  description:
-    "Build and deploy machine learning models for predictive maintenance and anomaly detection across our ResilBiz-AI platform. Work directly with infrastructure data from airports, data centres and transport hubs.",
-  responsibilities: [
-    "Contribute to core platform features and enterprise client deliverables",
-    "Maintain high performance and security across mission-critical systems",
-  ],
-  requirements: [
-    "4+ years building production ML systems.",
-    "Strong Python, PyTorch or TensorFlow.",
-    "Experience with time-series and sensor data.",
-    "Comfortable working with domain experts outside engineering.",
-  ],
-  benefits:
-    "Build and deploy machine learning models for predictive maintenance and anomaly detection across our ResilBiz-AI platform. Work directly with infrastructure data from airports, data centres and transport hubs.",
-};
-
 function ApplyFormContent() {
   const searchParams = useSearchParams();
   const formRef = useRef<HTMLDivElement>(null);
-  const [job, setJob] = useState<JobDetail>(DEFAULT_JOB);
+  const [job, setJob] = useState<JobDetail | null>(null);
+  const [loadingJob, setLoadingJob] = useState(true);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
@@ -79,6 +56,7 @@ function ApplyFormContent() {
     const query = slug ? `slug=${encodeURIComponent(slug)}` : (jobId ? `id=${encodeURIComponent(jobId)}` : null);
 
     if (query) {
+      setLoadingJob(true);
       fetch(`/api/jobs?${query}`)
         .then((res) => res.json())
         .then((data) => {
@@ -98,7 +76,10 @@ function ApplyFormContent() {
             });
           }
         })
-        .catch(console.error);
+        .catch(console.error)
+        .finally(() => setLoadingJob(false));
+    } else {
+      setLoadingJob(false);
     }
   }, [searchParams]);
 
@@ -128,8 +109,8 @@ function ApplyFormContent() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          jobId: job.id,
-          jobTitle: job.title,
+          jobId: job?.id || "general",
+          jobTitle: job?.title || "Engineering Role",
           firstName: formData.firstName,
           lastName: formData.lastName,
           fullName: `${formData.firstName} ${formData.lastName}`.trim(),
@@ -155,6 +136,35 @@ function ApplyFormContent() {
       setLoading(false);
     }
   };
+
+  if (loadingJob) {
+    return (
+      <div className="bg-white min-h-screen text-slate-900 pt-[120px] pb-24 text-center">
+        <div className="max-w-[1200px] mx-auto px-6">
+          <p className="text-base text-slate-500">Loading position details from InnoShri Careers feed…</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!job) {
+    return (
+      <div className="bg-white min-h-screen text-slate-900 pt-[120px] pb-24 text-center">
+        <div className="max-w-[600px] mx-auto px-6 py-12 bg-slate-50 border border-slate-200 rounded-2xl">
+          <h2 className="text-2xl font-bold text-slate-900 mb-2">This position is no longer open</h2>
+          <p className="text-slate-600 text-sm mb-6">
+            The role you requested may have closed or been updated.
+          </p>
+          <Link
+            href="/careers"
+            className="inline-flex items-center justify-center px-6 py-2.5 bg-[#0066ff] text-white text-sm font-semibold rounded-full hover:bg-[#0052cc] transition-colors"
+          >
+            View all open positions
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="bg-white min-h-screen text-slate-900">
