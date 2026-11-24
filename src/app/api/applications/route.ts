@@ -42,6 +42,7 @@ export async function POST(req: NextRequest) {
       linkedin,
       portfolio,
       resumeFileName,
+      resumeData,
       whyFit: coverNote,
     });
 

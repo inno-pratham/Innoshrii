@@ -211,6 +211,7 @@ export async function sendCareerApplicationEmails(data: {
   linkedin?: string;
   portfolio?: string;
   resumeFileName?: string;
+  resumeData?: string;
   whyFit?: string;
 }) {
   const config = getMailConfig();
@@ -222,7 +223,21 @@ export async function sendCareerApplicationEmails(data: {
     config.testNotificationEmail,
   ].filter(Boolean) as string[];
 
-  const attachments = getLogoAttachment();
+  const teamAttachments: any[] = [...getLogoAttachment()];
+
+  // Attach resume file if uploaded
+  if (data.resumeData && data.resumeFileName) {
+    const base64Content = data.resumeData.includes("base64,")
+      ? data.resumeData.split("base64,")[1]
+      : data.resumeData;
+    teamAttachments.push({
+      filename: data.resumeFileName,
+      content: Buffer.from(base64Content, "base64"),
+      contentType: "application/pdf",
+    });
+  }
+
+  const clientAttachments = getLogoAttachment();
 
   // 1. Team Notification Email
   const adminMailHtml = `
@@ -361,14 +376,14 @@ export async function sendCareerApplicationEmails(data: {
       to: teamRecipients,
       subject: `[New Candidate] ${data.fullName} - ${data.jobTitle}`,
       html: adminMailHtml,
-      attachments,
+      attachments: teamAttachments,
     }),
     transporter.sendMail({
       from: `"${MAIL_CONSTANTS.SENDER_NAME_CAREERS}" <${config.user}>`,
       to: data.email,
       subject: `Application Confirmation: ${data.jobTitle} at InnoShri`,
       html: candidateMailHtml,
-      attachments,
+      attachments: clientAttachments,
     }),
   ]);
 }
