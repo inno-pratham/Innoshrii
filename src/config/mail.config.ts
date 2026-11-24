@@ -21,9 +21,9 @@ export const MAIL_CONSTANTS = {
   LOGO_FILENAME: "innoshri-logo.png",
   LOGO_CID: "innoshri_logo",
   RESPONSE_WINDOW_HOURS: 24,
-  SENDER_NAME_INQUIRY: "InnoShri Enterprise",
+  SENDER_NAME_INQUIRY: "InnoShri Support",
   SENDER_NAME_CAREERS: "InnoShri Careers",
-  SENDER_NAME_SYSTEM: "InnoShri System",
+  SENDER_NAME_SYSTEM: "InnoShri Inquiry Portal",
 } as const;
 
 export interface MailConfig {

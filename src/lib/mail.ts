@@ -186,15 +186,19 @@ export async function sendContactEmails(data: {
 
   // Dispatch both emails in parallel with attachments
   await Promise.all([
+    // 1. Team Notification (Delivered to support@innoshri.com, reply goes to client)
     transporter.sendMail({
-      from: `"${MAIL_CONSTANTS.SENDER_NAME_SYSTEM}" <${config.user}>`,
+      from: `"${MAIL_CONSTANTS.SENDER_NAME_SYSTEM}" <${config.supportEmail}>`,
+      replyTo: data.email,
       to: teamRecipients,
       subject: `[New Inquiry] ${data.fullName} - ${data.sector || "Enterprise Facility"}`,
       html: adminMailHtml,
       attachments,
     }),
+    // 2. Client Confirmation Receipt (Delivered to whoever added their email in the form)
     transporter.sendMail({
-      from: `"${MAIL_CONSTANTS.SENDER_NAME_INQUIRY}" <${config.user}>`,
+      from: `"${MAIL_CONSTANTS.SENDER_NAME_INQUIRY}" <${config.supportEmail}>`,
+      replyTo: config.supportEmail,
       to: data.email,
       subject: "Thank You for Contacting InnoShri | ResilBiz-AI Inquiry Received",
       html: clientMailHtml,
@@ -371,15 +375,19 @@ export async function sendCareerApplicationEmails(data: {
   `;
 
   await Promise.all([
+    // 1. Hiring Team Notification (Delivered to careers@innoshri.com, reply goes to candidate)
     transporter.sendMail({
-      from: `"${MAIL_CONSTANTS.SENDER_NAME_CAREERS}" <${config.user}>`,
+      from: `"${MAIL_CONSTANTS.SENDER_NAME_CAREERS}" <${config.careersEmail}>`,
+      replyTo: data.email,
       to: teamRecipients,
       subject: `[New Candidate] ${data.fullName} - ${data.jobTitle}`,
       html: adminMailHtml,
       attachments: teamAttachments,
     }),
+    // 2. Candidate Confirmation Receipt (Delivered to whoever added their email in the form)
     transporter.sendMail({
-      from: `"${MAIL_CONSTANTS.SENDER_NAME_CAREERS}" <${config.user}>`,
+      from: `"${MAIL_CONSTANTS.SENDER_NAME_CAREERS}" <${config.careersEmail}>`,
+      replyTo: config.careersEmail,
       to: data.email,
       subject: `Application Confirmation: ${data.jobTitle} at InnoShri`,
       html: candidateMailHtml,
