@@ -1,12 +1,11 @@
 import { MetadataRoute } from "next";
-import { pool } from "@/lib/db";
 import { CASE_STUDIES } from "@/lib/caseStudiesData";
 import { CAPABILITIES } from "@/lib/capabilitiesData";
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://innoshri.com";
 
-  // Static high-priority enterprise routes
+  // Static enterprise routes
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
@@ -89,27 +88,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.85,
   }));
 
-  // Dynamic job posting routes from PostgreSQL
-  let jobRoutes: MetadataRoute.Sitemap = [];
-  try {
-    const res = await pool.query(
-      `SELECT id, slug, updated_at FROM job_openings WHERE status = 'Active'`
-    );
-    jobRoutes = res.rows.map((job) => ({
-      url: `${baseUrl}/apply?slug=${job.slug || job.id}&id=${job.id}`,
-      lastModified: job.updated_at ? new Date(job.updated_at) : new Date(),
-      changeFrequency: "daily",
-      priority: 0.75,
-    }));
-  } catch (error) {
-    console.error("Failed to append job openings to sitemap:", error);
-  }
+  // Careers application dynamic routes
+  const careerSlugs = [
+    "senior-ai-ml-engineer",
+    "senior-full-stack-engineer",
+    "dcim-bms-solutions-architect"
+  ];
+  const careerRoutes: MetadataRoute.Sitemap = careerSlugs.map((slug) => ({
+    url: `${baseUrl}/apply?slug=${slug}`,
+    lastModified: new Date(),
+    changeFrequency: "daily",
+    priority: 0.75,
+  }));
 
   return [
     ...staticRoutes,
     ...productRoutes,
     ...capabilityRoutes,
     ...caseStudyRoutes,
-    ...jobRoutes,
+    ...careerRoutes,
   ];
 }

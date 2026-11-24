@@ -185,6 +185,18 @@ export default function Footer() {
               >
                 Compliance Policy
               </Link>
+              <span className="text-slate-600">|</span>
+              <button
+                type="button"
+                onClick={() => {
+                  if (typeof window !== "undefined") {
+                    window.dispatchEvent(new CustomEvent("open_cookie_preferences"));
+                  }
+                }}
+                className="hover:text-white transition-colors underline-offset-4 hover:underline cursor-pointer bg-transparent border-0 p-0 text-inherit text-xs"
+              >
+                Cookie Preferences
+              </button>
             </div>
           </div>
 
@@ -205,7 +217,7 @@ export default function Footer() {
 
             {/* LinkedIn */}
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/company/innoshri/"
               target="_blank"
               rel="noreferrer"
               className="w-7 h-7 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:bg-[#0066ff] transition-all cursor-pointer"
@@ -242,6 +254,46 @@ export default function Footer() {
               </svg>
             </a>
           </div>
+        </div>
+
+        {/* Hidden Crawlable Verification & Ecosystem Links for Search Engine Optimization (Zero visual footprint) */}
+        <div className="sr-only">
+          <nav aria-label="Ecosystem Partnerships and Verified Directories">
+            <h2>Verified Enterprise Partnerships &amp; Industry Directories</h2>
+            <p>
+              InnoShri Technologies Private Limited (Baner, Pune, India) is an enterprise solution partner in the Siemens Partner Ecosystem.
+            </p>
+            <ul>
+              <li>
+                <a href="https://www.siemens.com/en-us/ecosystem/innoshri/" rel="noopener noreferrer">
+                  InnoShri on Siemens Partner Ecosystem
+                </a>
+              </li>
+              <li>
+                <a href="https://www.linkedin.com/company/innoshri/" rel="noopener noreferrer">
+                  InnoShri Private Limited LinkedIn Profile
+                </a>
+              </li>
+              <li>
+                <a href="https://tracxn.com/d/company/innoshri" rel="noopener noreferrer">
+                  InnoShri Technologies on Tracxn
+                </a>
+              </li>
+              <li>
+                <a href="https://www.zaubacorp.com/company/INNOSHRI-PRIVATE-LIMITED/U72900PN2016PTC158434" rel="noopener noreferrer">
+                  InnoShri Private Limited Corporate Registration
+                </a>
+              </li>
+              <li>
+                <a href="https://thecompanycheck.com/company/innoshri-private-limited/U72900PN2016PTC158434" rel="noopener noreferrer">
+                  InnoShri Company Profile Verification
+                </a>
+              </li>
+            </ul>
+            <p>
+              Core platforms include ResilBiz-AI WEA, ResilBiz-AI EAM, ResilBiz-AI CBM, ResilBiz-AI OEX, ResilBiz-AI Growth, ResilOps utility monitoring, and Siemens Desigo CC integrations for smart buildings, airports, data centers, and cleanroom facilities.
+            </p>
+          </nav>
         </div>
       </div>
     </footer>

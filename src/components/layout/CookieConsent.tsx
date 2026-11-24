@@ -13,11 +13,11 @@ export default function CookieConsent() {
   const [functionalEnabled, setFunctionalEnabled] = useState(true);
 
   useEffect(() => {
+    let timer: NodeJS.Timeout | null = null;
     try {
       const consent = localStorage.getItem("innoshri_cookie_consent");
       if (!consent) {
-        const timer = setTimeout(() => setBannerVisible(true), 1200);
-        return () => clearTimeout(timer);
+        timer = setTimeout(() => setBannerVisible(true), 1200);
       } else {
         const prefs = localStorage.getItem("innoshri_cookie_prefs");
         if (prefs) {
@@ -33,7 +33,10 @@ export default function CookieConsent() {
     };
 
     window.addEventListener("open_cookie_preferences", handleOpenModal);
-    return () => window.removeEventListener("open_cookie_preferences", handleOpenModal);
+    return () => {
+      if (timer) clearTimeout(timer);
+      window.removeEventListener("open_cookie_preferences", handleOpenModal);
+    };
   }, []);
 
   const savePreferences = (analytics: boolean, functional: boolean) => {

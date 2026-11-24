@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -32,6 +33,49 @@ export function generateStaticParams() {
   return PRODUCTS_DATA.map((p) => ({
     slug: p.slug
   }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const product = PRODUCTS_DATA.find((p) => p.slug === slug);
+  if (!product) return {};
+
+  const heroTitle = product.heroTitle || product.name;
+
+  return {
+    title: `ResilBiz-AI ${product.code} - ${heroTitle} | InnoShri Technologies | Siemens Partner`,
+    description: `${heroTitle}. ${product.shortDesc} InnoShri Technologies is an official Siemens Ecosystem Partner.`,
+    alternates: {
+      canonical: `https://innoshri.com/products/${slug}`,
+    },
+    openGraph: {
+      title: `ResilBiz-AI ${product.code} | InnoShri Technologies`,
+      description: product.shortDesc,
+      url: `https://innoshri.com/products/${slug}`,
+      images: [
+        {
+          url: "/assets/frame-377.png",
+          width: 1200,
+          height: 630,
+          alt: `ResilBiz-AI ${product.code} Interface Overview`,
+        },
+      ],
+    },
+    keywords: [
+      `ResilBiz-AI ${product.code}`,
+      product.name,
+      heroTitle,
+      "Siemens Partner Ecosystem",
+      "Siemens Desigo CC Integration",
+      "Predictive Maintenance AI",
+      "Critical Infrastructure Software",
+      "InnoShri Technologies",
+    ],
+  };
 }
 
 interface ProductPageProps {

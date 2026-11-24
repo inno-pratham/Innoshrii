@@ -1,52 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { pool, initDb } from "@/lib/db";
 import { sendCareerApplicationEmails } from "@/lib/mail";
-
-function normalizeApp(row: any) {
-  return {
-    id: String(row.id),
-    jobId: String(row.job_id || ""),
-    jobTitle: row.job_title,
-    fullName: row.full_name,
-    email: row.email,
-    phone: row.phone,
-    linkedin: row.linkedin || "",
-    portfolio: row.portfolio || "",
-    experienceYears: row.experience_years || "",
-    resumeFileName: row.resume_file_name || "",
-    resumeData: row.resume_data || "",
-    coverNote: row.cover_note || "",
-    status: row.status || "New",
-    submittedAt: row.created_at ? new Date(row.created_at).toISOString().split("T")[0] : "",
-    createdAt: row.created_at,
-  };
-}
-
-export async function GET(req: NextRequest) {
-  try {
-    await initDb();
-    const id = req.nextUrl.searchParams.get("id");
-    if (id) {
-      const single = await pool.query(
-        "SELECT * FROM job_applications WHERE id = $1 LIMIT 1;",
-        [id]
-      );
-      if (single.rows.length === 0) {
-        return NextResponse.json({ error: "Application not found" }, { status: 404 });
-      }
-      return NextResponse.json(normalizeApp(single.rows[0]));
-    }
-
-    const result = await pool.query(
-      "SELECT * FROM job_applications ORDER BY created_at DESC;"
-    );
-
-    return NextResponse.json(result.rows.map(normalizeApp));
-  } catch (error) {
-    console.warn("Application retrieval fallback:", (error as Error).message);
-    return NextResponse.json([], { status: 200 });
-  }
-}
 
 export async function POST(req: NextRequest) {
   try {
@@ -65,7 +18,6 @@ export async function POST(req: NextRequest) {
       resumeFileName = "",
       resumeData = "",
       coverNote = "",
-      whyFit = "",
     } = body;
 
     const candidateName =
@@ -74,79 +26,36 @@ export async function POST(req: NextRequest) {
 
     if (!candidateName || !email || !phone) {
       return NextResponse.json(
-        { error: "Full Name, Email, and Phone number are required." },
+        { error: "Candidate Name, Email, and Phone Number are required." },
         { status: 400 }
       );
     }
 
-    const note = coverNote || whyFit || "";
-    const parsedJobId = jobId && !isNaN(parseInt(jobId, 10)) ? parseInt(jobId, 10) : null;
-
-    // 1. Dispatch emails directly to careers@innoshri.com AND sender confirmation
-    try {
-      await sendCareerApplicationEmails({
-        fullName: candidateName,
-        email,
-        phone,
-        jobTitle,
-        linkedin,
-        portfolio,
-        resumeFileName,
-        whyFit: note,
-      });
-    } catch (mailErr) {
-      console.error("Nodemailer dispatch error on application:", mailErr);
-    }
-
-    // 2. Optional best-effort database recording (non-blocking if DB is not configured)
-    let appResult = null;
-    try {
-      await initDb();
-      const result = await pool.query(
-        `INSERT INTO job_applications (
-          job_id, job_title, full_name, email, phone, linkedin, portfolio, experience_years, resume_file_name, resume_data, cover_note, status
-        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, 'New') RETURNING *;`,
-        [
-          parsedJobId,
-          jobTitle,
-          candidateName,
-          email,
-          phone,
-          linkedin,
-          portfolio,
-          experienceYears,
-          resumeFileName,
-          resumeData,
-          note,
-        ]
-      );
-      if (result.rows.length > 0) {
-        appResult = normalizeApp(result.rows[0]);
-      }
-    } catch (dbErr) {
-      console.warn("Database storage skipped or unavailable for application:", (dbErr as Error).message);
-    }
+    // Dispatch dual emails directly via Nodemailer:
+    // - Dispatch candidate application package to careers@innoshri.com
+    // - Dispatch branded receipt to the candidate
+    await sendCareerApplicationEmails({
+      jobTitle: jobTitle || "General Application",
+      fullName: candidateName,
+      email,
+      phone,
+      linkedin,
+      portfolio,
+      resumeFileName,
+      whyFit: coverNote,
+    });
 
     return NextResponse.json(
       {
         success: true,
-        message: "Application submitted and dispatched to careers@innoshri.com successfully.",
-        application: appResult || {
-          id: String(Date.now()),
-          fullName: candidateName,
-          email,
-          phone,
-          jobTitle,
-          status: "New",
-          submittedAt: new Date().toISOString().split("T")[0],
-        },
+        message: "Application submitted successfully. A confirmation receipt has been dispatched to your email.",
       },
       { status: 201 }
     );
-  } catch (error) {
-    console.error("Error submitting application:", error);
+  } catch (error: any) {
+    console.error("Career application error:", error);
     return NextResponse.json(
-      { error: "Failed to submit application" },
+      { error: error.message || "Failed to submit application. Please try again or email careers@innoshri.com directly." },
       { status: 500 }
     );
   }

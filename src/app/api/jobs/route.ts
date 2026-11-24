@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { pool, initDb } from "@/lib/db";
 
-// Fallback seed jobs in case external API or database is not reachable
+// Fallback active jobs in case external API is not configured or offline
 const FALLBACK_JOBS = [
   {
     id: "1",
@@ -61,58 +60,54 @@ const FALLBACK_JOBS = [
     id: "3",
     slug: "dcim-bms-solutions-architect",
     title: "DCIM & BMS Solutions Architect",
-    department: "Solutions Engineering",
-    location: "Pune, India / Client Sites",
+    department: "Solutions & Pre-Sales",
+    location: "Pune / Hyderabad",
     type: "Full-time",
-    experience: "5-8 Years",
+    experience: "6-10 Years",
     description:
-      "Lead enterprise client onboarding, facility telemetry audits, and protocol integration (BACnet, Modbus, OPC UA, SNMP) across hyperscale data centres and critical facilities.",
+      "Bridge hardware-software integration for enterprise clients deploying ResilBiz-AI across tier-IV server halls and pharmaceutical manufacturing facilities.",
     responsibilities: [
-      "Audit physical BMS, SCADA, and DCIM architectures at client facilities",
-      "Define telemetry mapping and edge gateway topology for ResilBiz-AI deployments",
-      "Oversee closed-loop control verification and safety interlocks",
-      "Act as the technical bridge between client facility directors and internal engineering"
+      "Design zero-downtime gateway tap architectures for Modbus, BACnet, and OPC-UA networks",
+      "Conduct technical discovery with enterprise CTOs and critical facility heads",
+      "Validate telemetry accuracy and closed-loop control safety boundaries",
+      "Author engineering specification documents and compliance validation reports"
     ],
     requirements: [
-      "5+ years in BMS, DCIM, or Industrial Automation engineering",
-      "Deep knowledge of BACnet/IP, Modbus RTU/TCP, and OPC UA protocols",
-      "Experience with cleanroom HVAC, chiller plant sequencing, or hyperscale PUE tuning",
-      "Strong technical communication and client-facing stakeholder skills"
+      "6+ years in industrial automation, BMS engineering, or data centre facilities management",
+      "Deep hands-on experience with Schneider EcoStruxure, Siemens Desigo, or Honeywell EBI",
+      "Working familiarity with RESTful APIs, MQTT gateways, and edge compute runtimes",
+      "Strong verbal and written technical communication skills"
     ],
     benefits:
-      "Executive compensation package, travel allowances, health insurance, and leadership advancement track.",
+      "Senior leadership exposure, performance-based bonus incentives, and international travel opportunities.",
     status: "Active",
     postedAt: "2026-11-15",
-  },
+  }
 ];
 
 function normalizeJob(row: any) {
-  const resp = Array.isArray(row.responsibilities)
-    ? row.responsibilities
-    : typeof row.responsibilities === "string"
-    ? row.responsibilities.split("\n").filter(Boolean)
-    : [];
-
-  const reqs = Array.isArray(row.requirements)
-    ? row.requirements
-    : typeof row.requirements === "string"
-    ? row.requirements.split("\n").filter(Boolean)
-    : [];
-
   return {
     id: String(row.id),
     slug: row.slug || String(row.id),
     title: row.title,
-    department: row.department || "Engineering",
-    location: row.location || "Pune, India",
+    department: row.department,
+    location: row.location,
     type: row.type || "Full-time",
     experience: row.experience || "",
     description: row.description || "",
-    responsibilities: resp,
-    requirements: reqs,
+    responsibilities: Array.isArray(row.responsibilities)
+      ? row.responsibilities
+      : typeof row.responsibilities === "string"
+        ? row.responsibilities.split("\n").filter(Boolean)
+        : [],
+    requirements: Array.isArray(row.requirements)
+      ? row.requirements
+      : typeof row.requirements === "string"
+        ? row.requirements.split("\n").filter(Boolean)
+        : [],
     benefits: row.benefits || "",
     status: row.status || "Active",
-    postedAt: row.postedAt || (row.created_at ? new Date(row.created_at).toISOString().split("T")[0] : ""),
+    postedAt: row.posted_at || row.postedAt || "2026-11-20",
   };
 }
 
@@ -121,7 +116,7 @@ export async function GET(req: NextRequest) {
   const slug = url.searchParams.get("slug");
   const id = url.searchParams.get("id");
 
-  // 1. If an external jobs API URL is configured, proxy to it
+  // 1. If an external jobs API URL is configured, proxy to it directly
   const externalApiUrl = process.env.EXTERNAL_JOBS_API_URL || process.env.JOBS_API_URL;
   if (externalApiUrl) {
     try {
@@ -143,42 +138,11 @@ export async function GET(req: NextRequest) {
         }
       }
     } catch (extError) {
-      console.warn("External jobs API fetch failed, falling back to local:", (extError as Error).message);
+      console.warn("External jobs API fetch failed, falling back to local seed:", (extError as Error).message);
     }
   }
 
-  // 2. Try PostgreSQL if configured & reachable
-  try {
-    await initDb();
-    if (slug) {
-      const res = await pool.query(
-        "SELECT * FROM job_openings WHERE slug = $1 LIMIT 1;",
-        [slug]
-      );
-      if (res.rows.length > 0) {
-        return NextResponse.json(normalizeJob(res.rows[0]));
-      }
-    } else if (id) {
-      const res = await pool.query(
-        "SELECT * FROM job_openings WHERE id = $1 LIMIT 1;",
-        [id]
-      );
-      if (res.rows.length > 0) {
-        return NextResponse.json(normalizeJob(res.rows[0]));
-      }
-    } else {
-      const res = await pool.query(
-        "SELECT * FROM job_openings WHERE status = 'Active' ORDER BY created_at DESC;"
-      );
-      if (res.rows.length > 0) {
-        return NextResponse.json(res.rows.map(normalizeJob));
-      }
-    }
-  } catch {
-    // Database skipped/offline, use fallback jobs
-  }
-
-  // 3. Fallback to active static jobs
+  // 2. Fallback to active static jobs
   if (slug) {
     const found = FALLBACK_JOBS.find((j) => j.slug === slug);
     if (found) return NextResponse.json(found);
