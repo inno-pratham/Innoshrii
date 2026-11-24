@@ -6,7 +6,7 @@ import { Calendar } from "lucide-react";
 
 export default function HeroSection() {
   return (
-    <section className="relative bg-[#031723] text-white overflow-hidden pt-20 sm:pt-24 pb-4">
+    <section className="relative bg-[#031723] text-white overflow-hidden pt-20 sm:pt-24 pb-12 sm:pb-16">
       {/* Background Skyscraper perspective image from Figma */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute bg-[#031723] inset-0" />

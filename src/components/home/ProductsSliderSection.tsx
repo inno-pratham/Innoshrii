@@ -112,11 +112,11 @@ export default function ProductsSliderSection() {
   return (
     <section
       id="products"
-      className="pt-5 sm:pt-6 pb-6 sm:pb-8 bg-[#031723] text-white relative overflow-hidden"
+      className="pt-10 sm:pt-14 pb-12 sm:pb-16 bg-[#031723] text-white relative overflow-hidden"
     >
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-16">
+      <div className="max-w-[1440px] mx-auto px-6 lg:px-16 relative z-10">
         {/* Section Heading: Compact */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-5 sm:mb-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-6 sm:mb-8">
           <div className="flex items-center gap-3">
             <span className="text-3xl sm:text-4xl font-bold text-[#61aaff] leading-none min-w-[42px] transition-all font-manrope">
               {String(activeIndex + 1).padStart(2, "0")}
@@ -211,7 +211,7 @@ export default function ProductsSliderSection() {
             </AnimatePresence>
           </div>
 
-          {/* Right Image / Visualization */}
+          {/* Right Image / Visualization with Smooth Gradient Edge Masking on all sides */}
           <div className="lg:col-span-6 flex justify-center items-center">
             <AnimatePresence mode="wait">
               <motion.div
@@ -220,15 +220,24 @@ export default function ProductsSliderSection() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.98 }}
                 transition={{ duration: 0.35, ease: "easeInOut" }}
-                className="relative w-full max-w-[320px] lg:max-w-[360px] aspect-square rounded-none overflow-hidden flex items-center justify-center"
+                className="relative w-full max-w-[340px] sm:max-w-[380px] lg:max-w-[420px] aspect-square flex items-center justify-center group"
               >
-                <Image
-                  src={current.image}
-                  alt={current.name}
-                  fill
-                  className="object-cover"
-                  priority
-                />
+                {/* Image Container with Smooth 360 Radial & 4-Side Feathering into #031723 */}
+                <div className="relative w-full h-full overflow-hidden [mask-image:radial-gradient(ellipse_at_center,rgba(0,0,0,1)_50%,rgba(0,0,0,0)_90%)] [-webkit-mask-image:radial-gradient(ellipse_at_center,rgba(0,0,0,1)_50%,rgba(0,0,0,0)_90%)]">
+                  <Image
+                    src={current.image}
+                    alt={current.name}
+                    fill
+                    className="object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-300"
+                    priority
+                  />
+
+                  {/* 4-Side Gradient Vignette - Smooth blend from all sides into #031723 */}
+                  <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#031723] via-[#031723]/60 to-transparent pointer-events-none" />
+                  <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#031723] via-[#031723]/60 to-transparent pointer-events-none" />
+                  <div className="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#031723] via-[#031723]/60 to-transparent pointer-events-none" />
+                  <div className="absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#031723] via-[#031723]/60 to-transparent pointer-events-none" />
+                </div>
               </motion.div>
             </AnimatePresence>
           </div>
