@@ -1,33 +1,61 @@
 import { NextRequest, NextResponse } from "next/server";
 
-// Fallback active jobs in case external API is not configured or offline
-const FALLBACK_JOBS = [
+export interface JobOpening {
+  id?: string;
+  slug: string;
+  title: string;
+  department: string;
+  location: string;
+  type: string;
+  experience: string;
+  description: string;
+  responsibilities: string[];
+  requirements: string[];
+  benefits: string[] | string;
+  apply_url?: string | null;
+  apply_email?: string | null;
+  closes_at?: string | null;
+  posted_at?: string;
+  updated_at?: string;
+  status?: string;
+}
+
+// Fallback seed jobs adhering to the exact InnoShri Careers API Schema
+const FALLBACK_JOBS: JobOpening[] = [
   {
     id: "1",
     slug: "senior-ai-ml-engineer",
     title: "Senior AI/ML Engineer",
     department: "Engineering",
     location: "Pune, India (Hybrid)",
-    type: "Full-time",
-    experience: "4-7 Years",
+    type: "Full-Time",
+    experience: "Senior-Role (4-7 Years)",
     description:
       "Build and deploy machine learning models for predictive maintenance, anomaly detection, and energy optimization across our ResilBiz-AI platform. Work directly with industrial telemetry from data centres, airports, and pharmaceutical cleanrooms.",
     responsibilities: [
+      "Train and optimize physics-informed neural networks for thermodynamic modeling",
       "Architect and scale distributed time-series anomaly detection engines",
       "Collaborate with IoT and SCADA protocol engineers to ingest high-frequency sensor streams",
-      "Optimize model inference for edge and hybrid cloud execution",
-      "Contribute to core platform features and enterprise client deliverables"
+      "Optimize model inference for edge gateway and hybrid cloud execution"
     ],
     requirements: [
       "4+ years building production ML systems with Python, PyTorch or TensorFlow",
       "Hands-on experience with time-series data and streaming telemetry",
       "Experience with time-series databases (TimescaleDB, ClickHouse, or InfluxDB)",
-      "Strong background in predictive maintenance or industrial automation is a plus"
+      "Strong background in predictive maintenance or industrial automation"
     ],
-    benefits:
-      "Competitive compensation, comprehensive health coverage, flexible hybrid work model, and opportunity to shape mission-critical infrastructure AI.",
+    benefits: [
+      "Competitive compensation package & equity options",
+      "Comprehensive family medical insurance coverage",
+      "Flexible hybrid work environment (Baner, Pune)",
+      "Continuous R&D learning & certification budget"
+    ],
+    apply_url: null,
+    apply_email: "careers@innoshri.com",
+    closes_at: null,
+    posted_at: "2026-11-20T10:00:00Z",
+    updated_at: "2026-11-20T10:00:00Z",
     status: "Active",
-    postedAt: "2026-11-20",
   },
   {
     id: "2",
@@ -35,7 +63,7 @@ const FALLBACK_JOBS = [
     title: "Senior Full Stack Engineer (Next.js & TypeScript)",
     department: "Engineering",
     location: "Pune, India (DS Ikon)",
-    type: "Full-time",
+    type: "Full-Time",
     experience: "4-6 Years",
     description:
       "Build mission-critical control center dashboards, interactive facility floor plans, and real-time telemetry visualizers for enterprise facility operators.",
@@ -51,10 +79,18 @@ const FALLBACK_JOBS = [
       "Familiarity with enterprise design systems and web accessibility",
       "Demonstrated ability to ship scalable SaaS products"
     ],
-    benefits:
-      "Competitive salary, equity options, continuous learning budget, and collaborative engineering culture.",
+    benefits: [
+      "Competitive compensation & performance incentives",
+      "Comprehensive family health insurance",
+      "High-spec engineering hardware (MacBook Pro / Linux workstation)",
+      "Collaborative engineering culture"
+    ],
+    apply_url: null,
+    apply_email: "careers@innoshri.com",
+    closes_at: null,
+    posted_at: "2026-11-18T10:00:00Z",
+    updated_at: "2026-11-18T10:00:00Z",
     status: "Active",
-    postedAt: "2026-11-18",
   },
   {
     id: "3",
@@ -62,7 +98,7 @@ const FALLBACK_JOBS = [
     title: "DCIM & BMS Solutions Architect",
     department: "Solutions & Pre-Sales",
     location: "Pune / Hyderabad",
-    type: "Full-time",
+    type: "Full-Time",
     experience: "6-10 Years",
     description:
       "Bridge hardware-software integration for enterprise clients deploying ResilBiz-AI across tier-IV server halls and pharmaceutical manufacturing facilities.",
@@ -78,37 +114,34 @@ const FALLBACK_JOBS = [
       "Working familiarity with RESTful APIs, MQTT gateways, and edge compute runtimes",
       "Strong verbal and written technical communication skills"
     ],
-    benefits:
-      "Senior leadership exposure, performance-based bonus incentives, and international travel opportunities.",
+    benefits: [
+      "Senior leadership exposure and high-impact enterprise deliverables",
+      "Performance-based bonus incentives",
+      "International client site travel opportunities",
+      "Comprehensive executive health plan"
+    ],
+    apply_url: null,
+    apply_email: "careers@innoshri.com",
+    closes_at: null,
+    posted_at: "2026-11-15T10:00:00Z",
+    updated_at: "2026-11-15T10:00:00Z",
     status: "Active",
-    postedAt: "2026-11-15",
   }
 ];
 
-function normalizeJob(row: any) {
-  return {
-    id: String(row.id),
-    slug: row.slug || String(row.id),
-    title: row.title,
-    department: row.department,
-    location: row.location,
-    type: row.type || "Full-time",
-    experience: row.experience || "",
-    description: row.description || "",
-    responsibilities: Array.isArray(row.responsibilities)
-      ? row.responsibilities
-      : typeof row.responsibilities === "string"
-        ? row.responsibilities.split("\n").filter(Boolean)
-        : [],
-    requirements: Array.isArray(row.requirements)
-      ? row.requirements
-      : typeof row.requirements === "string"
-        ? row.requirements.split("\n").filter(Boolean)
-        : [],
-    benefits: row.benefits || "",
-    status: row.status || "Active",
-    postedAt: row.posted_at || row.postedAt || "2026-11-20",
+const CAREERS_API_BASE =
+  process.env.CAREERS_API_BASE_URL ||
+  process.env.EXTERNAL_JOBS_API_URL ||
+  "https://careers-api.innoshri.com/api/v1";
+
+function buildHeaders(): Record<string, string> {
+  const headers: Record<string, string> = {
+    Accept: "application/json",
   };
+  if (process.env.CAREERS_API_KEY) {
+    headers["X-Site-Key"] = process.env.CAREERS_API_KEY;
+  }
+  return headers;
 }
 
 export async function GET(req: NextRequest) {
@@ -116,41 +149,70 @@ export async function GET(req: NextRequest) {
   const slug = url.searchParams.get("slug");
   const id = url.searchParams.get("id");
 
-  // 1. If an external jobs API URL is configured, proxy to it directly
-  const externalApiUrl = process.env.EXTERNAL_JOBS_API_URL || process.env.JOBS_API_URL;
-  if (externalApiUrl) {
+  // 1. Single Role Fetch
+  if (slug) {
     try {
-      const targetUrl = new URL(externalApiUrl);
-      if (slug) targetUrl.searchParams.set("slug", slug);
-      if (id) targetUrl.searchParams.set("id", id);
-
-      const externalRes = await fetch(targetUrl.toString(), {
-        headers: { Accept: "application/json" },
-        cache: "no-store",
+      const endpoint = `${CAREERS_API_BASE}/public/job-openings/${encodeURIComponent(slug)}`;
+      const res = await fetch(endpoint, {
+        headers: buildHeaders(),
+        next: { revalidate: 120 }, // 2-minute server cache
       });
 
-      if (externalRes.ok) {
-        const data = await externalRes.json();
-        if (Array.isArray(data)) {
-          return NextResponse.json(data.map(normalizeJob));
-        } else if (data && typeof data === "object") {
-          return NextResponse.json(normalizeJob(data));
-        }
+      if (res.ok) {
+        const item: JobOpening = await res.json();
+        return NextResponse.json(item);
       }
-    } catch (extError) {
-      console.warn("External jobs API fetch failed, falling back to local seed:", (extError as Error).message);
+    } catch (err) {
+      console.warn("Careers API single opening lookup error:", (err as Error).message);
+    }
+
+    // Fallback to local active seed
+    const found = FALLBACK_JOBS.find((j) => j.slug === slug || j.id === slug);
+    if (found) {
+      return NextResponse.json(found);
+    }
+    return NextResponse.json({ error: "This position is no longer open" }, { status: 404 });
+  }
+
+  // If query by id
+  if (id) {
+    const found = FALLBACK_JOBS.find((j) => j.id === id || j.slug === id);
+    if (found) {
+      return NextResponse.json(found);
     }
   }
 
-  // 2. Fallback to active static jobs
-  if (slug) {
-    const found = FALLBACK_JOBS.find((j) => j.slug === slug);
-    if (found) return NextResponse.json(found);
-  }
-  if (id) {
-    const found = FALLBACK_JOBS.find((j) => j.id === id);
-    if (found) return NextResponse.json(found);
+  // 2. List All Active Openings
+  try {
+    const endpoint = `${CAREERS_API_BASE}/public/job-openings`;
+    const res = await fetch(endpoint, {
+      headers: buildHeaders(),
+      next: { revalidate: 120 }, // 2-minute server cache
+    });
+
+    if (res.ok) {
+      const data = await res.json();
+      // Handle { count, items } per specification
+      if (data && Array.isArray(data.items)) {
+        return NextResponse.json({
+          count: data.count ?? data.items.length,
+          items: data.items,
+        });
+      } else if (Array.isArray(data)) {
+        return NextResponse.json({
+          count: data.length,
+          items: data,
+        });
+      }
+    }
+  } catch (err) {
+    console.warn("Careers API list fetch error, serving fallback active roles:", (err as Error).message);
   }
 
-  return NextResponse.json(FALLBACK_JOBS);
+  // Fallback active roles
+  return NextResponse.json({
+    count: FALLBACK_JOBS.length,
+    items: FALLBACK_JOBS,
+    fallback: true,
+  });
 }

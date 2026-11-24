@@ -82,8 +82,20 @@ function ApplyFormContent() {
       fetch(`/api/jobs?${query}`)
         .then((res) => res.json())
         .then((data) => {
-          if (data && data.id) {
-            setJob(data);
+          if (data && (data.title || data.slug)) {
+            setJob({
+              id: data.id || data.slug,
+              slug: data.slug || "",
+              title: data.title || "Engineering Role",
+              department: data.department || "Engineering",
+              location: data.location || "Pune, India",
+              type: data.type || "Full-Time",
+              experience: data.experience || "Enterprise Experience",
+              description: data.description || "",
+              responsibilities: Array.isArray(data.responsibilities) ? data.responsibilities : [],
+              requirements: Array.isArray(data.requirements) ? data.requirements : [],
+              benefits: Array.isArray(data.benefits) ? data.benefits.join(", ") : (data.benefits || ""),
+            });
           }
         })
         .catch(console.error);
