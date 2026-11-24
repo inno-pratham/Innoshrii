@@ -18,11 +18,6 @@ export default function FloatingActions() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Do not render floating widgets inside the admin portal
-  if (pathname?.startsWith("/admin")) {
-    return null;
-  }
-
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,

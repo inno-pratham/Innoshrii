@@ -1,235 +1,192 @@
 import { NextRequest, NextResponse } from "next/server";
 import { pool, initDb } from "@/lib/db";
-import { verifyAdminSession } from "@/lib/auth";
+
+// Fallback seed jobs in case external API or database is not reachable
+const FALLBACK_JOBS = [
+  {
+    id: "1",
+    slug: "senior-ai-ml-engineer",
+    title: "Senior AI/ML Engineer",
+    department: "Engineering",
+    location: "Pune, India (Hybrid)",
+    type: "Full-time",
+    experience: "4-7 Years",
+    description:
+      "Build and deploy machine learning models for predictive maintenance, anomaly detection, and energy optimization across our ResilBiz-AI platform. Work directly with industrial telemetry from data centres, airports, and pharmaceutical cleanrooms.",
+    responsibilities: [
+      "Architect and scale distributed time-series anomaly detection engines",
+      "Collaborate with IoT and SCADA protocol engineers to ingest high-frequency sensor streams",
+      "Optimize model inference for edge and hybrid cloud execution",
+      "Contribute to core platform features and enterprise client deliverables"
+    ],
+    requirements: [
+      "4+ years building production ML systems with Python, PyTorch or TensorFlow",
+      "Hands-on experience with time-series data and streaming telemetry",
+      "Experience with time-series databases (TimescaleDB, ClickHouse, or InfluxDB)",
+      "Strong background in predictive maintenance or industrial automation is a plus"
+    ],
+    benefits:
+      "Competitive compensation, comprehensive health coverage, flexible hybrid work model, and opportunity to shape mission-critical infrastructure AI.",
+    status: "Active",
+    postedAt: "2026-11-20",
+  },
+  {
+    id: "2",
+    slug: "senior-full-stack-engineer",
+    title: "Senior Full Stack Engineer (Next.js & TypeScript)",
+    department: "Engineering",
+    location: "Pune, India (DS Ikon)",
+    type: "Full-time",
+    experience: "4-6 Years",
+    description:
+      "Build mission-critical control center dashboards, interactive facility floor plans, and real-time telemetry visualizers for enterprise facility operators.",
+    responsibilities: [
+      "Develop responsive, high-fidelity web applications with Next.js App Router and Tailwind CSS",
+      "Implement real-time WebSocket and SSE telemetry visualizers",
+      "Ensure sub-second UI responsiveness across high-volume sensor datasets",
+      "Work closely with product and UX teams to deliver clean enterprise experiences"
+    ],
+    requirements: [
+      "Expert knowledge of React, Next.js, TypeScript, and modern state management",
+      "Deep understanding of SVG/Canvas charting (Chart.js, D3, or Canvas2D)",
+      "Familiarity with enterprise design systems and web accessibility",
+      "Demonstrated ability to ship scalable SaaS products"
+    ],
+    benefits:
+      "Competitive salary, equity options, continuous learning budget, and collaborative engineering culture.",
+    status: "Active",
+    postedAt: "2026-11-18",
+  },
+  {
+    id: "3",
+    slug: "dcim-bms-solutions-architect",
+    title: "DCIM & BMS Solutions Architect",
+    department: "Solutions Engineering",
+    location: "Pune, India / Client Sites",
+    type: "Full-time",
+    experience: "5-8 Years",
+    description:
+      "Lead enterprise client onboarding, facility telemetry audits, and protocol integration (BACnet, Modbus, OPC UA, SNMP) across hyperscale data centres and critical facilities.",
+    responsibilities: [
+      "Audit physical BMS, SCADA, and DCIM architectures at client facilities",
+      "Define telemetry mapping and edge gateway topology for ResilBiz-AI deployments",
+      "Oversee closed-loop control verification and safety interlocks",
+      "Act as the technical bridge between client facility directors and internal engineering"
+    ],
+    requirements: [
+      "5+ years in BMS, DCIM, or Industrial Automation engineering",
+      "Deep knowledge of BACnet/IP, Modbus RTU/TCP, and OPC UA protocols",
+      "Experience with cleanroom HVAC, chiller plant sequencing, or hyperscale PUE tuning",
+      "Strong technical communication and client-facing stakeholder skills"
+    ],
+    benefits:
+      "Executive compensation package, travel allowances, health insurance, and leadership advancement track.",
+    status: "Active",
+    postedAt: "2026-11-15",
+  },
+];
 
 function normalizeJob(row: any) {
   const resp = Array.isArray(row.responsibilities)
     ? row.responsibilities
-    : row.responsibilities
+    : typeof row.responsibilities === "string"
     ? row.responsibilities.split("\n").filter(Boolean)
     : [];
 
   const reqs = Array.isArray(row.requirements)
     ? row.requirements
-    : row.requirements
+    : typeof row.requirements === "string"
     ? row.requirements.split("\n").filter(Boolean)
     : [];
 
   return {
     id: String(row.id),
-    slug: row.slug,
+    slug: row.slug || String(row.id),
     title: row.title,
-    department: row.department,
-    location: row.location,
-    type: row.type,
-    experience: row.experience,
-    description: row.description,
+    department: row.department || "Engineering",
+    location: row.location || "Pune, India",
+    type: row.type || "Full-time",
+    experience: row.experience || "",
+    description: row.description || "",
     responsibilities: resp,
     requirements: reqs,
     benefits: row.benefits || "",
     status: row.status || "Active",
-    postedAt: new Date(row.created_at).toISOString().split("T")[0],
-    createdAt: row.created_at,
+    postedAt: row.postedAt || (row.created_at ? new Date(row.created_at).toISOString().split("T")[0] : ""),
   };
 }
 
 export async function GET(req: NextRequest) {
+  const url = new URL(req.url);
+  const slug = url.searchParams.get("slug");
+  const id = url.searchParams.get("id");
+
+  // 1. If an external jobs API URL is configured, proxy to it
+  const externalApiUrl = process.env.EXTERNAL_JOBS_API_URL || process.env.JOBS_API_URL;
+  if (externalApiUrl) {
+    try {
+      const targetUrl = new URL(externalApiUrl);
+      if (slug) targetUrl.searchParams.set("slug", slug);
+      if (id) targetUrl.searchParams.set("id", id);
+
+      const externalRes = await fetch(targetUrl.toString(), {
+        headers: { Accept: "application/json" },
+        cache: "no-store",
+      });
+
+      if (externalRes.ok) {
+        const data = await externalRes.json();
+        if (Array.isArray(data)) {
+          return NextResponse.json(data.map(normalizeJob));
+        } else if (data && typeof data === "object") {
+          return NextResponse.json(normalizeJob(data));
+        }
+      }
+    } catch (extError) {
+      console.warn("External jobs API fetch failed, falling back to local:", (extError as Error).message);
+    }
+  }
+
+  // 2. Try PostgreSQL if configured & reachable
   try {
     await initDb();
-    const url = new URL(req.url);
-    const slug = url.searchParams.get("slug");
-    const id = url.searchParams.get("id");
-
     if (slug) {
       const res = await pool.query(
         "SELECT * FROM job_openings WHERE slug = $1 LIMIT 1;",
         [slug]
       );
-      if (res.rows.length === 0) {
-        return NextResponse.json({ error: "Job not found" }, { status: 404 });
+      if (res.rows.length > 0) {
+        return NextResponse.json(normalizeJob(res.rows[0]));
       }
-      return NextResponse.json(normalizeJob(res.rows[0]));
-    }
-
-    if (id) {
+    } else if (id) {
       const res = await pool.query(
         "SELECT * FROM job_openings WHERE id = $1 LIMIT 1;",
         [id]
       );
-      if (res.rows.length === 0) {
-        return NextResponse.json({ error: "Job not found" }, { status: 404 });
+      if (res.rows.length > 0) {
+        return NextResponse.json(normalizeJob(res.rows[0]));
       }
-      return NextResponse.json(normalizeJob(res.rows[0]));
-    }
-
-    const result = await pool.query(
-      "SELECT * FROM job_openings ORDER BY created_at DESC;"
-    );
-    const jobs = result.rows.map(normalizeJob);
-    return NextResponse.json(jobs);
-  } catch (error) {
-    console.error("Error fetching jobs:", error);
-    return NextResponse.json([], { status: 200 }); // Graceful fallback
-  }
-}
-
-export async function POST(req: NextRequest) {
-  try {
-    const admin = await verifyAdminSession(req);
-    if (!admin) {
-      return NextResponse.json({ error: "Unauthorized. Admin session required." }, { status: 401 });
-    }
-
-    await initDb();
-    const body = await req.json();
-    const {
-      title,
-      department = "Engineering",
-      location = "Pune, India (Hybrid)",
-      type = "Full-Time",
-      experience = "Senior-Role",
-      description = "",
-      responsibilities = [],
-      requirements = [],
-      benefits = "",
-      status = "Active",
-    } = body;
-
-    if (!title || !description) {
-      return NextResponse.json(
-        { error: "Title and description are required." },
-        { status: 400 }
+    } else {
+      const res = await pool.query(
+        "SELECT * FROM job_openings WHERE status = 'Active' ORDER BY created_at DESC;"
       );
+      if (res.rows.length > 0) {
+        return NextResponse.json(res.rows.map(normalizeJob));
+      }
     }
-
-    // Generate unique slug
-    let baseSlug = title
-      .toLowerCase()
-      .trim()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "");
-    let slug = baseSlug;
-    let counter = 1;
-
-    while (true) {
-      const check = await pool.query(
-        "SELECT id FROM job_openings WHERE slug = $1;",
-        [slug]
-      );
-      if (check.rows.length === 0) break;
-      slug = `${baseSlug}-${counter++}`;
-    }
-
-    const respText = Array.isArray(responsibilities)
-      ? responsibilities.join("\n")
-      : String(responsibilities || "");
-    const reqsText = Array.isArray(requirements)
-      ? requirements.join("\n")
-      : String(requirements || "");
-
-    const result = await pool.query(
-      `INSERT INTO job_openings (
-        slug, title, department, location, type, experience, description, responsibilities, requirements, benefits, status
-      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING *;`,
-      [
-        slug,
-        title,
-        department,
-        location,
-        type,
-        experience,
-        description,
-        respText,
-        reqsText,
-        benefits,
-        status,
-      ]
-    );
-
-    return NextResponse.json(normalizeJob(result.rows[0]), { status: 201 });
-  } catch (error) {
-    console.error("Error creating job:", error);
-    return NextResponse.json(
-      { error: "Failed to create job opening" },
-      { status: 500 }
-    );
+  } catch {
+    // Database skipped/offline, use fallback jobs
   }
-}
 
-export async function PUT(req: NextRequest) {
-  try {
-    const admin = await verifyAdminSession(req);
-    if (!admin) {
-      return NextResponse.json({ error: "Unauthorized. Admin session required." }, { status: 401 });
-    }
-
-    await initDb();
-    const body = await req.json();
-    const {
-      id,
-      title,
-      department,
-      location,
-      type,
-      experience,
-      description,
-      status,
-    } = body;
-
-    if (!id) {
-      return NextResponse.json({ error: "Job ID required" }, { status: 400 });
-    }
-
-    const result = await pool.query(
-      `UPDATE job_openings
-       SET title = COALESCE($1, title),
-           department = COALESCE($2, department),
-           location = COALESCE($3, location),
-           type = COALESCE($4, type),
-           experience = COALESCE($5, experience),
-           description = COALESCE($6, description),
-           status = COALESCE($7, status)
-       WHERE id = $8
-       RETURNING *;`,
-      [title, department, location, type, experience, description, status, id]
-    );
-
-    if (result.rows.length === 0) {
-      return NextResponse.json({ error: "Job not found" }, { status: 404 });
-    }
-
-    return NextResponse.json(normalizeJob(result.rows[0]));
-  } catch (error) {
-    console.error("Error updating job:", error);
-    return NextResponse.json(
-      { error: "Failed to update job" },
-      { status: 500 }
-    );
+  // 3. Fallback to active static jobs
+  if (slug) {
+    const found = FALLBACK_JOBS.find((j) => j.slug === slug);
+    if (found) return NextResponse.json(found);
   }
-}
-
-export async function DELETE(req: NextRequest) {
-  try {
-    const admin = await verifyAdminSession(req);
-    if (!admin) {
-      return NextResponse.json({ error: "Unauthorized. Admin session required." }, { status: 401 });
-    }
-
-    await initDb();
-    const url = new URL(req.url);
-    const id = url.searchParams.get("id");
-
-    if (!id) {
-      return NextResponse.json({ error: "Job ID required" }, { status: 400 });
-    }
-
-    await pool.query("DELETE FROM job_openings WHERE id = $1;", [id]);
-    return NextResponse.json({ success: true });
-  } catch (error) {
-    console.error("Error deleting job:", error);
-    return NextResponse.json(
-      { error: "Failed to delete job" },
-      { status: 500 }
-    );
+  if (id) {
+    const found = FALLBACK_JOBS.find((j) => j.id === id);
+    if (found) return NextResponse.json(found);
   }
+
+  return NextResponse.json(FALLBACK_JOBS);
 }

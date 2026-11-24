@@ -113,12 +113,6 @@ export async function sendContactEmails(data: {
           </div>
         </div>
 
-        <div style="margin-top: 28px; text-align: center;">
-          <a href="http://localhost:3000/admin/inquiries" style="display: inline-block; background-color: #0066ff; color: #ffffff; padding: 11px 26px; font-size: 13px; font-weight: 600; text-decoration: none; border-radius: 0px; letter-spacing: 0.3px;">
-            Open Inquiries Console &rarr;
-          </a>
-        </div>
-
         ${COMPANY_FOOTER}
       </div>
     </div>
@@ -287,12 +281,6 @@ export async function sendCareerApplicationEmails(data: {
                </div>`
             : ""
         }
-
-        <div style="margin-top: 28px; text-align: center;">
-          <a href="http://localhost:3000/admin/applications" style="display: inline-block; background-color: #0066ff; color: #ffffff; padding: 11px 26px; font-size: 13px; font-weight: 600; text-decoration: none; border-radius: 0px; letter-spacing: 0.3px;">
-            Open Candidate Kanban Board &rarr;
-          </a>
-        </div>
 
         ${COMPANY_FOOTER}
       </div>
