@@ -137,6 +137,8 @@ const CAREERS_API_BASE =
 function buildHeaders(): Record<string, string> {
   const headers: Record<string, string> = {
     Accept: "application/json",
+    Origin: "https://www.innoshri.com",
+    Referer: "https://www.innoshri.com/",
   };
   if (process.env.CAREERS_API_KEY) {
     headers["X-Site-Key"] = process.env.CAREERS_API_KEY;
