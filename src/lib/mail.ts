@@ -1,16 +1,25 @@
 import nodemailer from "nodemailer";
 import path from "path";
+import {
+  EMAIL_ADDRESSES,
+  MAIL_CONSTANTS,
+  getMailConfig,
+  validateMailConfig,
+} from "@/config/mail.config";
 
 function getTransporter() {
-  const user = process.env.EMAIL_USER || "contact.us@innoshri.com";
-  // Clean spaces from Google App Password
-  const pass = (process.env.EMAIL_PASS || "").replace(/\s+/g, "");
+  const config = getMailConfig();
+  const validation = validateMailConfig(config);
+
+  if (!validation.isValid && validation.warning) {
+    console.warn(`[MailSubsystem] ${validation.warning}`);
+  }
 
   return nodemailer.createTransport({
-    service: "gmail",
+    service: MAIL_CONSTANTS.EMAIL_SERVICE,
     auth: {
-      user,
-      pass,
+      user: config.user,
+      pass: config.pass,
     },
   });
 }
@@ -18,18 +27,18 @@ function getTransporter() {
 function getLogoAttachment() {
   return [
     {
-      filename: "innoshri-logo.png",
+      filename: MAIL_CONSTANTS.LOGO_FILENAME,
       path: path.join(process.cwd(), "public", "assets", "innoshri-logo-email.png"),
-      cid: "innoshri_logo",
+      cid: MAIL_CONSTANTS.LOGO_CID,
     },
   ];
 }
 
 const COMPANY_FOOTER = `
   <div style="margin-top: 36px; padding-top: 24px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b; line-height: 1.6; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-    <div style="font-weight: 700; color: #0f172a; font-size: 13px; margin-bottom: 4px; letter-spacing: 0.3px;">InnoShri Pvt. Ltd. | ResilBiz-AI Enterprise Platform</div>
-    <div>DS Ikon, 4th Floor, Laxman Nagar, Baner, Pune 411045, Maharashtra, India</div>
-    <div style="margin-top: 4px;">Phone: +91 999999999 &bull; Email: <a href="mailto:contact.us@innoshri.com" style="color: #0066ff; text-decoration: none;">contact.us@innoshri.com</a> &bull; Website: <a href="https://innoshri.com" style="color: #0066ff; text-decoration: none;">innoshri.com</a></div>
+    <div style="font-weight: 700; color: #0f172a; font-size: 13px; margin-bottom: 4px; letter-spacing: 0.3px;">${MAIL_CONSTANTS.COMPANY_NAME}</div>
+    <div>${MAIL_CONSTANTS.COMPANY_ADDRESS}</div>
+    <div style="margin-top: 4px;">Phone: ${MAIL_CONSTANTS.COMPANY_PHONE} &bull; Email: <a href="mailto:${EMAIL_ADDRESSES.CONTACT}" style="color: #0066ff; text-decoration: none;">${EMAIL_ADDRESSES.CONTACT}</a> &bull; Website: <a href="${MAIL_CONSTANTS.COMPANY_WEBSITE}" style="color: #0066ff; text-decoration: none;">innoshri.com</a></div>
     <div style="margin-top: 10px; font-size: 11px; color: #94a3b8;">This is an enterprise transactional notification dispatched by InnoShri infrastructure services. All rights reserved &copy; 2023&ndash;2026.</div>
   </div>
 `;
@@ -42,11 +51,13 @@ export async function sendContactEmails(data: {
   engagement?: string;
   overview: string;
 }) {
+  const config = getMailConfig();
   const transporter = getTransporter();
+
   const teamRecipients = [
-    process.env.SUPPORT_EMAIL || "support@innoshri.com",
-    process.env.ADMIN_NOTIFICATION_EMAIL,
-    process.env.TEST_NOTIFICATION_EMAIL,
+    config.supportEmail,
+    config.adminNotificationEmail,
+    config.testNotificationEmail,
   ].filter(Boolean) as string[];
 
   const attachments = getLogoAttachment();
@@ -61,7 +72,7 @@ export async function sendContactEmails(data: {
           <table style="width: 100%; border-collapse: collapse;">
             <tr>
               <td style="vertical-align: middle;">
-                <img src="cid:innoshri_logo" alt="InnoShri Logo" height="34" style="height: 34px; display: block; border: 0;" />
+                <img src="cid:${MAIL_CONSTANTS.LOGO_CID}" alt="InnoShri Logo" height="34" style="height: 34px; display: block; border: 0;" />
               </td>
               <td style="text-align: right; vertical-align: middle;">
                 <span style="font-size: 11px; font-weight: 700; color: #61aaff; text-transform: uppercase; letter-spacing: 1px; border: 1px solid rgba(97,170,255,0.3); padding: 4px 8px; background-color: rgba(97,170,255,0.08);">
@@ -107,7 +118,7 @@ export async function sendContactEmails(data: {
         </table>
 
         <div style="margin-top: 16px;">
-          <div style="font-weight: 700; font-size: 13px; color: #0f172a; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">Facility Problem & Scope Overview:</div>
+          <div style="font-weight: 700; font-size: 13px; color: #0f172a; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">Facility Problem &amp; Scope Overview:</div>
           <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0066ff; padding: 16px; font-size: 13px; color: #334155; line-height: 1.6; border-radius: 0px;">
             ${data.overview}
           </div>
@@ -128,7 +139,7 @@ export async function sendContactEmails(data: {
           <table style="width: 100%; border-collapse: collapse;">
             <tr>
               <td style="vertical-align: middle;">
-                <img src="cid:innoshri_logo" alt="InnoShri Logo" height="34" style="height: 34px; display: block; border: 0;" />
+                <img src="cid:${MAIL_CONSTANTS.LOGO_CID}" alt="InnoShri Logo" height="34" style="height: 34px; display: block; border: 0;" />
               </td>
               <td style="text-align: right; vertical-align: middle;">
                 <span style="font-size: 11px; font-weight: 700; color: #61aaff; text-transform: uppercase; letter-spacing: 1px;">
@@ -155,17 +166,17 @@ export async function sendContactEmails(data: {
           <div style="font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;">Your Inquiry Summary</div>
           <div style="font-size: 13px; color: #475569; margin-bottom: 4px;"><strong>Target Infrastructure:</strong> ${data.sector || "Enterprise Facility"}</div>
           <div style="font-size: 13px; color: #475569; margin-bottom: 4px;"><strong>Desired Engagement:</strong> ${data.engagement || "Technical Evaluation"}</div>
-          <div style="font-size: 13px; color: #475569;"><strong>Response Window:</strong> Within 24 business hours</div>
+          <div style="font-size: 13px; color: #475569;"><strong>Response Window:</strong> Within ${MAIL_CONSTANTS.RESPONSE_WINDOW_HOURS} business hours</div>
         </div>
 
         <p style="font-size: 14px; color: #334155; line-height: 1.6; margin-bottom: 16px;">
-          If you have urgent operational requirements or wish to schedule an immediate technical demonstration with our lead architects, please reply directly to this message or email us at <a href="mailto:contact.us@innoshri.com" style="color: #0066ff; font-weight: 600; text-decoration: none;">contact.us@innoshri.com</a>.
+          If you have urgent operational requirements or wish to schedule an immediate technical demonstration with our lead architects, please reply directly to this message or email us at <a href="mailto:${EMAIL_ADDRESSES.CONTACT}" style="color: #0066ff; font-weight: 600; text-decoration: none;">${EMAIL_ADDRESSES.CONTACT}</a>.
         </p>
 
         <p style="font-size: 14px; color: #334155; line-height: 1.6; margin-top: 26px;">
           Warm regards,<br />
           <strong>Enterprise Infrastructure Solutions Group</strong><br />
-          <span style="color: #64748b; font-size: 13px;">InnoShri Pvt. Ltd. &bull; Pune, India</span>
+          <span style="color: #64748b; font-size: 13px;">${MAIL_CONSTANTS.COMPANY_NAME} &bull; Pune, India</span>
         </p>
 
         ${COMPANY_FOOTER}
@@ -176,14 +187,14 @@ export async function sendContactEmails(data: {
   // Dispatch both emails in parallel with attachments
   await Promise.all([
     transporter.sendMail({
-      from: `"InnoShri System" <${process.env.EMAIL_USER || "contact.us@innoshri.com"}>`,
+      from: `"${MAIL_CONSTANTS.SENDER_NAME_SYSTEM}" <${config.user}>`,
       to: teamRecipients,
       subject: `[New Inquiry] ${data.fullName} - ${data.sector || "Enterprise Facility"}`,
       html: adminMailHtml,
       attachments,
     }),
     transporter.sendMail({
-      from: `"InnoShri Enterprise" <${process.env.EMAIL_USER || "contact.us@innoshri.com"}>`,
+      from: `"${MAIL_CONSTANTS.SENDER_NAME_INQUIRY}" <${config.user}>`,
       to: data.email,
       subject: "Thank You for Contacting InnoShri | ResilBiz-AI Inquiry Received",
       html: clientMailHtml,
@@ -202,11 +213,13 @@ export async function sendCareerApplicationEmails(data: {
   resumeFileName?: string;
   whyFit?: string;
 }) {
+  const config = getMailConfig();
   const transporter = getTransporter();
+
   const teamRecipients = [
-    process.env.CAREERS_EMAIL || "careers@innoshri.com",
-    process.env.ADMIN_NOTIFICATION_EMAIL,
-    process.env.TEST_NOTIFICATION_EMAIL,
+    config.careersEmail,
+    config.adminNotificationEmail,
+    config.testNotificationEmail,
   ].filter(Boolean) as string[];
 
   const attachments = getLogoAttachment();
@@ -221,7 +234,7 @@ export async function sendCareerApplicationEmails(data: {
           <table style="width: 100%; border-collapse: collapse;">
             <tr>
               <td style="vertical-align: middle;">
-                <img src="cid:innoshri_logo" alt="InnoShri Logo" height="34" style="height: 34px; display: block; border: 0;" />
+                <img src="cid:${MAIL_CONSTANTS.LOGO_CID}" alt="InnoShri Logo" height="34" style="height: 34px; display: block; border: 0;" />
               </td>
               <td style="text-align: right; vertical-align: middle;">
                 <span style="font-size: 11px; font-weight: 700; color: #61aaff; text-transform: uppercase; letter-spacing: 1px; border: 1px solid rgba(97,170,255,0.3); padding: 4px 8px; background-color: rgba(97,170,255,0.08);">
@@ -297,7 +310,7 @@ export async function sendCareerApplicationEmails(data: {
           <table style="width: 100%; border-collapse: collapse;">
             <tr>
               <td style="vertical-align: middle;">
-                <img src="cid:innoshri_logo" alt="InnoShri Logo" height="34" style="height: 34px; display: block; border: 0;" />
+                <img src="cid:${MAIL_CONSTANTS.LOGO_CID}" alt="InnoShri Logo" height="34" style="height: 34px; display: block; border: 0;" />
               </td>
               <td style="text-align: right; vertical-align: middle;">
                 <span style="font-size: 11px; font-weight: 700; color: #61aaff; text-transform: uppercase; letter-spacing: 1px;">
@@ -334,7 +347,7 @@ export async function sendCareerApplicationEmails(data: {
         <p style="font-size: 14px; color: #334155; line-height: 1.6; margin-top: 26px;">
           Best regards,<br />
           <strong>Talent &amp; Engineering Hiring Board</strong><br />
-          <span style="color: #64748b; font-size: 13px;">InnoShri Pvt. Ltd. &bull; Pune, India</span>
+          <span style="color: #64748b; font-size: 13px;">${MAIL_CONSTANTS.COMPANY_NAME} &bull; Pune, India</span>
         </p>
 
         ${COMPANY_FOOTER}
@@ -344,14 +357,14 @@ export async function sendCareerApplicationEmails(data: {
 
   await Promise.all([
     transporter.sendMail({
-      from: `"InnoShri Careers" <${process.env.EMAIL_USER || "contact.us@innoshri.com"}>`,
+      from: `"${MAIL_CONSTANTS.SENDER_NAME_CAREERS}" <${config.user}>`,
       to: teamRecipients,
       subject: `[New Candidate] ${data.fullName} - ${data.jobTitle}`,
       html: adminMailHtml,
       attachments,
     }),
     transporter.sendMail({
-      from: `"InnoShri Careers" <${process.env.EMAIL_USER || "contact.us@innoshri.com"}>`,
+      from: `"${MAIL_CONSTANTS.SENDER_NAME_CAREERS}" <${config.user}>`,
       to: data.email,
       subject: `Application Confirmation: ${data.jobTitle} at InnoShri`,
       html: candidateMailHtml,
