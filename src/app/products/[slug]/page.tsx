@@ -373,9 +373,9 @@ async function ProductContent({ params }: ProductPageProps) {
             </h3>
 
             {/* Figma Mockup Image */}
-            <div className="relative w-full max-w-[700px] aspect-[350/95] mx-auto mb-10 flex items-center justify-center">
+            <div className="relative w-full max-w-[760px] aspect-[2544/642] mx-auto mb-10 flex items-center justify-center">
               <Image
-                src="/assets/challenges-mockup.png"
+                src="/assets/frame-377.png"
                 alt={`${product.code} Challenges Addressed Mockup`}
                 fill
                 className="object-contain"

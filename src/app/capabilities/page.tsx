@@ -64,97 +64,102 @@ export default function CapabilitiesPage() {
         </div>
       </section>
 
-      {/* 2. THE CAPABILITIES - WIDE, COMPACT CARDS WITH IMAGE AS BACKGROUND */}
+      {/* 2. THE CAPABILITIES - ALTERNATING CARDS (ONE CONTENT ON LEFT, NEXT ON RIGHT) */}
       <section className="py-16 sm:py-20 bg-[#020d18] border-b border-white/10">
         <div className="max-w-[1340px] mx-auto px-6 lg:px-8 space-y-8">
-          {CAPABILITIES.map((cap) => (
-            <article
-              key={cap.id}
-              id={cap.id}
-              className="relative scroll-mt-32 rounded-md overflow-hidden border border-white/10 hover:border-[#0066ff]/50 transition-all duration-300 group shadow-lg"
-            >
-              {/* Full Card Background Image with Gradient Overlay (High Opacity) */}
-              <div className="absolute inset-0 pointer-events-none">
-                <Image
-                  src={cap.image}
-                  alt={cap.title}
-                  fill
-                  className="object-cover opacity-45 group-hover:opacity-60 group-hover:scale-105 transition-all duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-r from-[#031723]/92 via-[#031723]/80 to-[#031723]/45" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#031723]/70 via-transparent to-transparent" />
-                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(0,102,255,0.15),transparent_70%)]" />
-              </div>
-
-              {/* Content Layer (Wide, Low Height, Pure White High-Contrast Typography) */}
-              <div className="relative z-10 p-6 sm:p-8 flex flex-col justify-between gap-5">
-                {/* Top Row: Tags & CTA Button */}
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    {cap.tags.slice(0, 3).map((t, tIdx) => (
-                      <span
-                        key={tIdx}
-                        className="text-[10px] font-mono text-slate-300 bg-white/5 border border-white/10 px-2.5 py-0.5 rounded"
-                      >
-                        {t}
-                      </span>
-                    ))}
+          {CAPABILITIES.map((cap, idx) => {
+            const isImageLeft = idx % 2 === 1;
+            return (
+              <article
+                key={cap.id}
+                id={cap.id}
+                className="relative scroll-mt-32 rounded-lg overflow-hidden border border-white/10 bg-[#07131e]/90 hover:border-[#0066ff]/50 transition-all duration-300 group shadow-lg p-6 sm:p-8"
+              >
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                  {/* Image Column */}
+                  <div className={`lg:col-span-5 ${isImageLeft ? "lg:order-1" : "lg:order-2"}`}>
+                    <div className="relative w-full aspect-[16/11] rounded-md overflow-hidden bg-slate-900 border border-white/10 group-hover:border-[#0066ff]/40 transition-colors">
+                      <Image
+                        src={cap.image}
+                        alt={cap.title}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-all duration-700 opacity-90"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#031723]/60 via-transparent to-transparent pointer-events-none" />
+                    </div>
                   </div>
 
-                  <Link
-                    href={`/capabilities/${cap.slug}`}
-                    className="h-9 px-4 bg-white/10 hover:bg-[#0066ff] text-white rounded-md text-xs font-medium inline-flex items-center justify-center gap-2 transition-colors cursor-pointer border border-white/10 whitespace-nowrap shrink-0"
-                  >
-                    <span>Explore Specification</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-
-                {/* Title & Description */}
-                <div className="space-y-1.5">
-                  <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight leading-snug">
-                    <Link href={`/capabilities/${cap.slug}`} className="hover:text-[#61aaff] transition-colors">
-                      {cap.title}
-                    </Link>
-                  </h2>
-                  <p className="text-[#61aaff] text-xs sm:text-sm font-medium">
-                    {cap.heroHeadline}
-                  </p>
-                  <p className="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-4xl pt-1">
-                    {cap.heroDescription}
-                  </p>
-                </div>
-
-                {/* Bottom Row: Metrics (Clean borderless horizontal strip) & Standards */}
-                <div className="pt-3 border-t border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                    {cap.operationalBenefits.map((b, bIdx) => (
-                      <div key={bIdx} className="space-y-0.5">
-                        <div className="text-xl sm:text-2xl font-extrabold text-white font-mono">
-                          {b.metric}
-                        </div>
-                        <div className="text-[11px] text-slate-300 leading-normal font-sans">
-                          {b.label}
-                        </div>
+                  {/* Content Column */}
+                  <div className={`lg:col-span-7 flex flex-col justify-between gap-5 ${isImageLeft ? "lg:order-2" : "lg:order-1"}`}>
+                    {/* Top Row: Tags & CTA Button */}
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {cap.tags.slice(0, 3).map((t, tIdx) => (
+                          <span
+                            key={tIdx}
+                            className="text-[10px] font-mono text-slate-300 bg-white/5 border border-white/10 px-2.5 py-0.5 rounded"
+                          >
+                            {t}
+                          </span>
+                        ))}
                       </div>
-                    ))}
-                  </div>
 
-                  <div className="flex flex-wrap items-center gap-1.5 lg:justify-end">
-                    <span className="text-[11px] font-mono text-slate-400 mr-1">Standards:</span>
-                    {cap.protocolsAndStandards.slice(0, 4).map((proto, pIdx) => (
-                      <span
-                        key={pIdx}
-                        className="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/10"
+                      <Link
+                        href={`/capabilities/${cap.slug}`}
+                        className="h-8 px-3.5 bg-white/10 hover:bg-[#0066ff] text-white rounded-md text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer border border-white/10 whitespace-nowrap shrink-0 font-outfit"
                       >
-                        {proto}
-                      </span>
-                    ))}
+                        <span>Explore Specification</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+
+                    {/* Title & Description */}
+                    <div className="space-y-1.5">
+                      <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight leading-snug font-manrope">
+                        <Link href={`/capabilities/${cap.slug}`} className="hover:text-[#61aaff] transition-colors">
+                          {cap.title}
+                        </Link>
+                      </h2>
+                      <p className="text-[#61aaff] text-xs sm:text-sm font-medium font-inter">
+                        {cap.heroHeadline}
+                      </p>
+                      <p className="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-2xl pt-1 font-inter">
+                        {cap.heroDescription}
+                      </p>
+                    </div>
+
+                    {/* Bottom Row: Metrics & Standards */}
+                    <div className="pt-3 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                        {cap.operationalBenefits.map((b, bIdx) => (
+                          <div key={bIdx} className="space-y-0.5">
+                            <div className="text-lg sm:text-xl font-extrabold text-white font-mono">
+                              {b.metric}
+                            </div>
+                            <div className="text-[11px] text-slate-400 leading-tight font-inter">
+                              {b.label}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-1.5 sm:justify-end">
+                        <span className="text-[10px] font-mono text-slate-500 mr-1">Standards:</span>
+                        {cap.protocolsAndStandards.slice(0, 3).map((proto, pIdx) => (
+                          <span
+                            key={pIdx}
+                            className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/10"
+                          >
+                            {proto}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </section>
 
