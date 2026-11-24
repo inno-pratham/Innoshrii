@@ -39,7 +39,7 @@ const COMPANY_FOOTER = `
     <div style="font-weight: 700; color: #0f172a; font-size: 13px; margin-bottom: 4px; letter-spacing: 0.3px;">${MAIL_CONSTANTS.COMPANY_NAME}</div>
     <div>${MAIL_CONSTANTS.COMPANY_ADDRESS}</div>
     <div style="margin-top: 4px;">Phone: ${MAIL_CONSTANTS.COMPANY_PHONE} &bull; Email: <a href="mailto:${EMAIL_ADDRESSES.CONTACT}" style="color: #0066ff; text-decoration: none;">${EMAIL_ADDRESSES.CONTACT}</a> &bull; Website: <a href="${MAIL_CONSTANTS.COMPANY_WEBSITE}" style="color: #0066ff; text-decoration: none;">innoshri.com</a></div>
-    <div style="margin-top: 10px; font-size: 11px; color: #94a3b8;">This is an enterprise transactional notification dispatched by InnoShri infrastructure services. All rights reserved &copy; 2023&ndash;2026.</div>
+    <div style="margin-top: 10px; font-size: 11px; color: #94a3b8;">This is an automated system notification dispatched by InnoShri enterprise infrastructure services. Please do not reply directly to this automated email. All rights reserved &copy; 2023&ndash;2026.</div>
   </div>
 `;
 
@@ -54,11 +54,8 @@ export async function sendContactEmails(data: {
   const config = getMailConfig();
   const transporter = getTransporter();
 
-  const teamRecipients = [
-    config.supportEmail,
-    config.adminNotificationEmail,
-    config.testNotificationEmail,
-  ].filter(Boolean) as string[];
+  // Route strictly to the centralized support mailbox
+  const teamRecipients = [config.supportEmail];
 
   const attachments = getLogoAttachment();
 
@@ -170,8 +167,13 @@ export async function sendContactEmails(data: {
         </div>
 
         <p style="font-size: 14px; color: #334155; line-height: 1.6; margin-bottom: 16px;">
-          If you have urgent operational requirements or wish to schedule an immediate technical demonstration with our lead architects, please reply directly to this message or email us at <a href="mailto:${EMAIL_ADDRESSES.CONTACT}" style="color: #0066ff; font-weight: 600; text-decoration: none;">${EMAIL_ADDRESSES.CONTACT}</a>.
+          If you have urgent operational requirements or wish to schedule an immediate technical demonstration with our lead architects, please email us directly at <a href="mailto:${config.supportEmail}" style="color: #0066ff; font-weight: 600; text-decoration: none;">${config.supportEmail}</a>.
         </p>
+
+        <!-- Automated System Notice for Receiver -->
+        <div style="background-color: #f8fafc; border: 1px dashed #cbd5e1; padding: 12px 16px; margin: 20px 0; font-size: 12px; color: #64748b; line-height: 1.5; border-radius: 0px;">
+          <strong>Please Note:</strong> This is an automated system notification. Please do not reply directly to this email. For any inquiries or questions, reach out to <a href="mailto:${config.supportEmail}" style="color: #0066ff; text-decoration: none; font-weight: 600;">${config.supportEmail}</a>.
+        </div>
 
         <p style="font-size: 14px; color: #334155; line-height: 1.6; margin-top: 26px;">
           Warm regards,<br />
@@ -221,11 +223,8 @@ export async function sendCareerApplicationEmails(data: {
   const config = getMailConfig();
   const transporter = getTransporter();
 
-  const teamRecipients = [
-    config.careersEmail,
-    config.adminNotificationEmail,
-    config.testNotificationEmail,
-  ].filter(Boolean) as string[];
+  // Route strictly to the centralized careers mailbox
+  const teamRecipients = [config.careersEmail];
 
   const teamAttachments: any[] = [...getLogoAttachment()];
 
@@ -362,6 +361,11 @@ export async function sendCareerApplicationEmails(data: {
         <p style="font-size: 14px; color: #334155; line-height: 1.6; margin-bottom: 16px;">
           Our engineering leadership directly evaluates candidate profiles. If your background matches our mission requirements, our team will contact you to schedule an introductory technical discussion.
         </p>
+
+        <!-- Automated System Notice for Candidate -->
+        <div style="background-color: #f8fafc; border: 1px dashed #cbd5e1; padding: 12px 16px; margin: 20px 0; font-size: 12px; color: #64748b; line-height: 1.5; border-radius: 0px;">
+          <strong>Please Note:</strong> This is an automated system notification. Please do not reply directly to this email. For any questions regarding your application status, reach out to <a href="mailto:${config.careersEmail}" style="color: #0066ff; text-decoration: none; font-weight: 600;">${config.careersEmail}</a>.
+        </div>
 
         <p style="font-size: 14px; color: #334155; line-height: 1.6; margin-top: 26px;">
           Best regards,<br />

@@ -130,6 +130,7 @@ const FALLBACK_JOBS: JobOpening[] = [
 ];
 
 const CAREERS_API_BASE =
+  process.env.CAREERS_API_URL ||
   process.env.CAREERS_API_BASE_URL ||
   process.env.EXTERNAL_JOBS_API_URL ||
   "https://careers-api.innoshri.com/api/v1";

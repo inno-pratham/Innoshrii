@@ -1,6 +1,6 @@
 /**
  * Centralized Mail Configuration and Constants
- * Resolves Code Review rules: Hard Coding, Enums & Constants, Magic Numbers & Strings.
+ * Pure Serverless Email Dispatch Engine (No Database Required)
  */
 
 export const EMAIL_ADDRESSES = {
@@ -31,8 +31,6 @@ export interface MailConfig {
   pass: string;
   supportEmail: string;
   careersEmail: string;
-  adminNotificationEmail?: string;
-  testNotificationEmail?: string;
   isConfigured: boolean;
 }
 
@@ -46,8 +44,6 @@ export function getMailConfig(): MailConfig {
 
   const supportEmail = process.env.SUPPORT_EMAIL?.trim() || EMAIL_ADDRESSES.SUPPORT;
   const careersEmail = process.env.CAREERS_EMAIL?.trim() || EMAIL_ADDRESSES.CAREERS;
-  const adminNotificationEmail = process.env.ADMIN_NOTIFICATION_EMAIL?.trim();
-  const testNotificationEmail = process.env.TEST_NOTIFICATION_EMAIL?.trim();
 
   const isConfigured = Boolean(pass && pass.length > 0);
 
@@ -56,8 +52,6 @@ export function getMailConfig(): MailConfig {
     pass,
     supportEmail,
     careersEmail,
-    adminNotificationEmail,
-    testNotificationEmail,
     isConfigured,
   };
 }

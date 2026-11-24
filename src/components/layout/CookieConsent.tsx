@@ -74,8 +74,8 @@ export default function CookieConsent() {
 
   return (
     /* Floating non-blocking corner notification card (Zero backdrop, zero screen freeze) */
-    <div className="fixed bottom-4 sm:bottom-6 right-4 sm:right-6 z-40 max-w-[420px] w-[calc(100vw-2rem)] pointer-events-auto">
-      <div className="bg-[#031723]/95 backdrop-blur-xl text-white border border-slate-700/80 rounded-2xl p-5 shadow-[0_20px_50px_rgba(0,0,0,0.6)] animate-in fade-in slide-in-from-bottom-4 duration-300">
+    <div className="fixed bottom-3 right-3 sm:bottom-6 sm:right-6 z-40 max-w-[420px] w-[calc(100vw-1.5rem)] pointer-events-none">
+      <div className="pointer-events-auto bg-[#031723]/95 backdrop-blur-xl text-white border border-slate-700/80 rounded-2xl p-5 shadow-[0_20px_50px_rgba(0,0,0,0.6)] animate-in fade-in slide-in-from-bottom-4 duration-300">
         
         {/* VIEW 1: COMPACT BANNER */}
         {!showPreferences ? (
@@ -155,7 +155,11 @@ export default function CookieConsent() {
               </h4>
               <button
                 type="button"
-                onClick={() => setShowPreferences(false)}
+                onClick={() => {
+                  setShowPreferences(false);
+                  setVisible(false);
+                }}
+                aria-label="Close cookie preferences"
                 className="text-slate-400 hover:text-white p-1 rounded-md transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
