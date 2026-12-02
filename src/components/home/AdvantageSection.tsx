@@ -39,9 +39,8 @@ export default function AdvantageSection() {
           {advantages.map((item, idx) => (
             <div
               key={idx}
-              className={`flex flex-col md:flex-row md:items-center gap-4 md:gap-8 ${
-                idx === 0 ? "pb-5" : idx === advantages.length - 1 ? "pt-5" : "py-5"
-              }`}
+              className={`flex flex-col md:flex-row md:items-center gap-4 md:gap-8 ${idx === 0 ? "pb-5" : idx === advantages.length - 1 ? "pt-5" : "py-5"
+                }`}
             >
               <div className="flex items-center gap-3 md:w-[260px] shrink-0">
                 {/* Glowing Blue Dot Indicator */}
