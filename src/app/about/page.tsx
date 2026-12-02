@@ -25,7 +25,7 @@ export default function AboutPage() {
   return (
     <div className="bg-[#031723] text-white min-h-screen">
       {/* 1. HERO SECTION WITH INFRASTRUCTURE BG IMAGE */}
-      <section className="relative pt-20 sm:pt-24 pb-10 sm:pb-12 overflow-hidden border-b border-white/10">
+      <section className="relative pt-20 sm:pt-24 pb-8 sm:pb-10 overflow-hidden border-b border-white/10">
         {/* Background perspective infrastructure image */}
         <div className="absolute inset-0 pointer-events-none">
           <Image
@@ -52,7 +52,7 @@ export default function AboutPage() {
           </p>
 
           {/* Clean Metric Counters */}
-          <div className="pt-8 grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-white/10 text-center">
+          <div className="pt-6 grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-white/10 text-center">
             {aboutPage.stats.map((st, i) => (
               <div key={i} className="space-y-1">
                 <div className="text-2xl sm:text-3xl font-extrabold font-mono text-white">
@@ -68,7 +68,7 @@ export default function AboutPage() {
       </section>
 
       {/* 2. OUR MISSION & PHILOSOPHY - CLEAN FULL WIDTH WHITE BACKGROUND SECTION */}
-      <section className="py-20 border-b border-slate-200 bg-white text-slate-900">
+      <section className="py-10 sm:py-12 border-b border-slate-200 bg-white text-slate-900">
         <div className="max-w-[1340px] mx-auto px-6 lg:px-8 space-y-6 text-center">
           <span className="text-xs font-mono font-bold tracking-widest text-[#0066ff] uppercase">
             Our Purpose
@@ -85,7 +85,7 @@ export default function AboutPage() {
       </section>
 
       {/* 3. PUNE R&D CENTRE - DEEP TECH ENGINEERING FACILITY (FULL WIDTH) */}
-      <section className="py-20 border-b border-white/10 bg-[#031723] text-white">
+      <section className="py-10 sm:py-12 border-b border-white/10 bg-[#031723] text-white">
         <div className="max-w-[1340px] mx-auto px-6 lg:px-8 space-y-8">
           <div className="text-center space-y-3">
             <span className="text-xs font-mono font-medium tracking-widest text-[#61aaff] uppercase">
@@ -118,8 +118,8 @@ export default function AboutPage() {
       </section>
 
       {/* 4. GUIDING ENGINEERING PRINCIPLES - FULL WIDTH CLEAN WHITE BACKGROUND */}
-      <section className="py-20 border-b border-slate-200 bg-white text-slate-900">
-        <div className="max-w-[1340px] mx-auto px-6 lg:px-8 space-y-12">
+      <section className="py-10 sm:py-12 border-b border-slate-200 bg-white text-slate-900">
+        <div className="max-w-[1340px] mx-auto px-6 lg:px-8 space-y-8">
           <div className="text-center max-w-2xl mx-auto space-y-3">
             <span className="text-xs font-mono font-bold tracking-widest text-[#0066ff] uppercase">
               Architectural Values
@@ -150,7 +150,7 @@ export default function AboutPage() {
       </section>
 
       {/* 5. BOTTOM CALL TO ACTION */}
-      <section className="py-20 bg-[#031723] text-white text-center">
+      <section className="py-10 sm:py-12 bg-[#031723] text-white text-center">
         <div className="max-w-2xl mx-auto px-6 space-y-6">
           <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">
             Partner With InnoShri's Engineering Team

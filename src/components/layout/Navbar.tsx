@@ -434,7 +434,7 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-[#031723] border-b border-white/10 px-5 py-6 overflow-hidden max-h-[calc(100vh-80px)] overflow-y-auto"
+            className="md:hidden bg-[#031723] border-b border-white/10 px-5 py-6 overflow-x-hidden max-h-[calc(100dvh-80px)] overflow-y-auto"
           >
             <div className="flex flex-col gap-2 text-white text-base">
               {/* 1. Products Accordion */}

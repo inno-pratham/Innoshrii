@@ -49,7 +49,7 @@ export default function ContactPage() {
       {/* 2-Column Full-Bleed Layout: 60% Left Form & 40% Complete Right Image */}
       <div className="flex flex-col lg:flex-row min-h-[calc(100vh-80px)]">
         {/* Left Column: 60% Width */}
-        <div className="w-full lg:w-[60%] flex flex-col justify-center px-6 sm:px-12 lg:px-16 xl:px-20 py-10 lg:py-16">
+        <div className="w-full lg:w-[60%] flex flex-col justify-center px-6 sm:px-12 lg:px-16 xl:px-20 py-8 lg:py-10">
           <div className="max-w-[620px] w-full mx-auto lg:mx-0">
             {/* Breadcrumb: Home / Contact us page */}
             <div className="mb-6 text-sm">
@@ -97,7 +97,7 @@ export default function ContactPage() {
                       placeholder="Dr. Vikas Singh"
                       value={formData.fullName}
                       onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                      className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-[#f8fafc] text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#0066ff] transition-colors"
+                      className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-[#f8fafc] text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#0066ff] transition-colors"
                     />
                   </div>
                   <div>
@@ -110,7 +110,7 @@ export default function ContactPage() {
                       placeholder="youremail@company.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-[#f8fafc] text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#0066ff] transition-colors"
+                      className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-[#f8fafc] text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#0066ff] transition-colors"
                     />
                   </div>
                 </div>
@@ -124,10 +124,10 @@ export default function ContactPage() {
                     <input
                       type="tel"
                       required
-                      placeholder="+91 99999999"
+                      placeholder="+91 9822653915"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-[#f8fafc] text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#0066ff] transition-colors"
+                      className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-[#f8fafc] text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#0066ff] transition-colors"
                     />
                   </div>
                   <div>
@@ -139,7 +139,7 @@ export default function ContactPage() {
                       placeholder="Project manager"
                       value={formData.company}
                       onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                      className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-[#f8fafc] text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#0066ff] transition-colors"
+                      className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-[#f8fafc] text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#0066ff] transition-colors"
                     />
                   </div>
                 </div>
@@ -154,7 +154,7 @@ export default function ContactPage() {
                       <select
                         value={formData.sector}
                         onChange={(e) => setFormData({ ...formData, sector: e.target.value })}
-                        className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-[#f8fafc] text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#0066ff] transition-colors appearance-none pr-10 cursor-pointer"
+                        className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-[#f8fafc] text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#0066ff] transition-colors appearance-none pr-10 cursor-pointer"
                       >
                         <option value="">Select your sector</option>
                         <option value="Data Centres">Data Centres</option>
@@ -177,7 +177,7 @@ export default function ContactPage() {
                       placeholder="Technical support"
                       value={formData.engagement}
                       onChange={(e) => setFormData({ ...formData, engagement: e.target.value })}
-                      className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-[#f8fafc] text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#0066ff] transition-colors"
+                      className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-[#f8fafc] text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#0066ff] transition-colors"
                     />
                   </div>
                 </div>
@@ -193,7 +193,7 @@ export default function ContactPage() {
                     placeholder="Describe your current system"
                     value={formData.overview}
                     onChange={(e) => setFormData({ ...formData, overview: e.target.value })}
-                    className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-[#f8fafc] text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#0066ff] transition-colors resize-none"
+                    className="w-full px-4 py-3 rounded-lg border border-slate-300 bg-[#f8fafc] text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#0066ff] transition-colors resize-none"
                   />
                 </div>
 
@@ -230,7 +230,7 @@ export default function ContactPage() {
         </div>
 
         {/* Right Column: 40% Width Complete Right Section Image (Full Bleed, No Borders) */}
-        <div className="w-full lg:w-[40%] relative min-h-[420px] lg:min-h-full">
+        <div className="w-full lg:w-[40%] relative min-h-[260px] sm:min-h-[360px] lg:min-h-full">
           <Image
             src="/assets/contact-banner.jpg"
             alt="Innoshri Team Discussion"

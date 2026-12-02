@@ -49,7 +49,7 @@ export default async function CaseStudyDetailPage({ params }: Props) {
   return (
     <div className="bg-[#031723] text-white min-h-screen">
       {/* 1. HERO SECTION - FULL WIDTH WITH FACILITY BACKGROUND IMAGE */}
-      <section className="relative pt-20 sm:pt-24 pb-10 sm:pb-14 border-b border-white/10 overflow-hidden">
+      <section className="relative pt-20 sm:pt-24 pb-8 sm:pb-10 border-b border-white/10 overflow-hidden">
         {/* Ambient Facility Background Image */}
         <div className="absolute inset-0 pointer-events-none">
           <Image
@@ -115,7 +115,7 @@ export default async function CaseStudyDetailPage({ params }: Props) {
       </section>
 
       {/* 2. THREE KEY METRIC HUD BLOCKS - CLEAN WHITE BACKGROUND SECTION */}
-      <section className="py-14 bg-white text-slate-900 border-b border-slate-200">
+      <section className="py-8 sm:py-10 bg-white text-slate-900 border-b border-slate-200">
         <div className="max-w-[1340px] mx-auto px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {cs.metrics.map((m, i) => (
@@ -137,9 +137,9 @@ export default async function CaseStudyDetailPage({ params }: Props) {
       </section>
 
       {/* 3. MAIN EXECUTIVE BRIEF & DEEP NARRATIVE */}
-      <section className="py-20 bg-[#031723]">
+      <section className="py-10 sm:py-14 bg-[#031723]">
         <div className="max-w-[1340px] mx-auto px-6 lg:px-8">
-          <div className="space-y-16">
+          <div className="space-y-10">
             {/* Facility Image Banner - Clean rounded-md, widescreen */}
             <div className="relative w-full h-[300px] sm:h-[440px] rounded-md overflow-hidden border border-white/10 bg-slate-950 shadow-xl">
               <Image
@@ -238,7 +238,7 @@ export default async function CaseStudyDetailPage({ params }: Props) {
       </section>
 
       {/* 4. OTHER RELATED CASE STUDIES - FULL WIDTH */}
-      <section className="py-20 bg-[#020d18] border-t border-white/10">
+      <section className="py-10 sm:py-12 bg-[#020d18] border-t border-white/10">
         <div className="max-w-[1340px] mx-auto px-6 lg:px-8 space-y-8">
           <div className="flex items-center justify-between">
             <h2 className="text-xl sm:text-2xl font-bold text-white">

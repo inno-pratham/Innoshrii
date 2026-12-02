@@ -8,15 +8,15 @@ export default function CaseStudies() {
   const fifthStudy = CASE_STUDIES[4] || CASE_STUDIES[0];
 
   return (
-    <section id="case-studies" className="py-24 bg-white text-slate-900 border-b border-slate-100">
+    <section id="case-studies" className="py-10 sm:py-14 bg-white text-slate-900 border-b border-slate-100">
       <div className="max-w-[1340px] mx-auto px-6 lg:px-8">
         {/* Section Heading */}
-        <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-mono font-semibold tracking-widest text-[#0066ff] uppercase mb-3">
+        <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+          <span className="text-xs font-mono font-semibold tracking-widest text-[#0066ff] uppercase mb-2.5">
             Our Work in Action
           </span>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 mb-3">
             Intelligence at Work. Impact Across Critical Facilities.
           </h2>
 
@@ -79,8 +79,8 @@ export default function CaseStudies() {
               </div>
 
               {/* Bottom Modules & Action */}
-              <div className="p-4 sm:p-5 pt-0 border-t border-slate-100 mt-2 flex items-center justify-between gap-3">
-                <div className="text-[11px] font-mono text-slate-500 truncate max-w-[200px]" title={cs.productsUsed.join(", ")}>
+              <div className="p-4 sm:p-5 pt-3 border-t border-slate-100 mt-2 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
+                <div className="text-[11px] font-mono text-slate-500 truncate min-w-0 flex-1" title={cs.productsUsed.join(", ")}>
                   <span>Modules: </span>
                   <span className="text-slate-800 font-semibold">{cs.productsUsed.join(", ")}</span>
                 </div>
@@ -138,7 +138,7 @@ export default function CaseStudies() {
                   </p>
 
                   {/* 3 Metrics Strip */}
-                  <div className="grid grid-cols-3 gap-3 pt-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-2">
                     {fifthStudy.metrics.map((m, idx) => (
                       <div key={idx} className="p-3.5 rounded-md bg-slate-50 border border-slate-200 text-left">
                         <div className="text-xl sm:text-2xl font-extrabold font-mono text-[#0066ff]">

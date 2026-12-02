@@ -47,14 +47,14 @@ export default function PlatformCapabilities() {
   ];
 
   return (
-    <section id="capabilities" className="py-20 bg-white">
+    <section id="capabilities" className="py-10 sm:py-12 bg-white">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-16">
         {/* Header: Underline equal to text size */}
-        <div className="flex flex-col items-center text-center max-w-[950px] mx-auto mb-16">
-          <div className="inline-block border-b-2 border-[#045fc8] pb-1 text-xs sm:text-sm font-semibold uppercase tracking-widest text-[#2e3338] mb-6">
+        <div className="flex flex-col items-center text-center max-w-[950px] mx-auto mb-8 sm:mb-10">
+          <div className="inline-block border-b-2 border-[#045fc8] pb-1 text-xs sm:text-sm font-semibold uppercase tracking-widest text-[#2e3338] mb-3">
             PLATFORM CAPABILITIES
           </div>
-          <h2 className="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight mb-4">
+          <h2 className="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight mb-3">
             Intelligence That Connects Every Operation.
           </h2>
           <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-[850px]">
@@ -132,7 +132,7 @@ export default function PlatformCapabilities() {
         </div>
 
         {/* View All Capabilities Hub CTA */}
-        <div className="text-center mt-12">
+        <div className="text-center mt-8">
           <Link
             href="/capabilities"
             className="h-[42px] px-6 bg-[#0066ff] hover:bg-[#0052cc] text-white rounded-full font-medium text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm"

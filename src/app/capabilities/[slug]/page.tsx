@@ -49,7 +49,7 @@ export default async function CapabilityDetailPage({ params }: Props) {
   return (
     <div className="bg-[#031723] text-white min-h-screen">
       {/* 1. HERO SECTION WITH IMAGE IN BACKGROUND & ARCHITECTURE HUD */}
-      <section className="relative pt-20 sm:pt-24 pb-10 sm:pb-14 overflow-hidden border-b border-white/10">
+      <section className="relative pt-20 sm:pt-24 pb-8 sm:pb-10 overflow-hidden border-b border-white/10">
         <div className="absolute inset-0 pointer-events-none">
           <Image
             src={cap.image}
@@ -127,21 +127,21 @@ export default async function CapabilityDetailPage({ params }: Props) {
                 </div>
 
                 <div className="space-y-3 font-mono text-xs">
-                  <div className="flex justify-between py-1 border-b border-white/5">
+                  <div className="flex flex-wrap justify-between gap-2 py-1 border-b border-white/5">
                     <span className="text-slate-400">Execution Layer:</span>
-                    <span className="text-[#61aaff] font-bold">Edge &bull; Air-Gapped Micro-Gateway</span>
+                    <span className="text-[#61aaff] font-bold text-right">Edge &bull; Air-Gapped Micro-Gateway</span>
                   </div>
-                  <div className="flex justify-between py-1 border-b border-white/5">
+                  <div className="flex flex-wrap justify-between gap-2 py-1 border-b border-white/5">
                     <span className="text-slate-400">Security Standard:</span>
-                    <span className="text-slate-200">TLS 1.3 / mTLS Cryptographic Bus</span>
+                    <span className="text-slate-200 text-right">TLS 1.3 / mTLS Cryptographic Bus</span>
                   </div>
-                  <div className="flex justify-between py-1 border-b border-white/5">
+                  <div className="flex flex-wrap justify-between gap-2 py-1 border-b border-white/5">
                     <span className="text-slate-400">Interlock Fail-Safe:</span>
-                    <span className="text-emerald-400 font-bold">Hardware Dead-Man Override</span>
+                    <span className="text-emerald-400 font-bold text-right">Hardware Dead-Man Override</span>
                   </div>
-                  <div className="flex justify-between py-1">
+                  <div className="flex flex-wrap justify-between gap-2 py-1">
                     <span className="text-slate-400">Audit Compliance:</span>
-                    <span className="text-slate-200">ISO 50001 &bull; 21 CFR Part 11</span>
+                    <span className="text-slate-200 text-right">ISO 50001 &bull; 21 CFR Part 11</span>
                   </div>
                 </div>
 
@@ -165,7 +165,7 @@ export default async function CapabilityDetailPage({ params }: Props) {
       </section>
 
       {/* 2. THREE OPERATIONAL HUD BENEFIT TILES - CLEAN WHITE BACKGROUND SECTION */}
-      <section className="py-14 bg-white text-slate-900 border-b border-slate-200">
+      <section className="py-8 sm:py-10 bg-white text-slate-900 border-b border-slate-200">
         <div className="max-w-[1240px] mx-auto px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {cap.operationalBenefits.map((b, i) => (
@@ -186,11 +186,11 @@ export default async function CapabilityDetailPage({ params }: Props) {
       </section>
 
       {/* 3. MAIN ARCHITECTURE BREAKDOWN */}
-      <section className="py-20 bg-[#031723]">
+      <section className="py-10 sm:py-14 bg-[#031723]">
         <div className="max-w-[1240px] mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
             {/* Left 8 Cols: Deep Technical Specifications */}
-            <div className="lg:col-span-8 space-y-16">
+            <div className="lg:col-span-8 space-y-10">
               {/* Feature Image Banner */}
               <div className="relative w-full h-[320px] sm:h-[420px] rounded-md overflow-hidden border border-white/10 shadow-2xl">
                 <Image
@@ -336,7 +336,7 @@ export default async function CapabilityDetailPage({ params }: Props) {
       </section>
 
       {/* 4. OTHER RELATED ARCHITECTURAL PILLARS */}
-      <section className="py-20 bg-[#020d18] border-t border-white/10">
+      <section className="py-10 sm:py-12 bg-[#020d18] border-t border-white/10">
         <div className="max-w-[1240px] mx-auto px-6 lg:px-8">
           <div className="flex items-center justify-between mb-8">
             <div>

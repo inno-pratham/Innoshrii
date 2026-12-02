@@ -64,17 +64,17 @@ export default function FaqSection() {
   };
 
   return (
-    <section id="faq" className="bg-[#031723] text-white py-20 relative">
+    <section id="faq" className="bg-[#031723] text-white py-10 sm:py-14 relative">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-16">
         {/* Section Heading: Underline equal to text size directly under "NEED TO KNOW MORE?" */}
-        <div className="flex flex-col items-center text-center max-w-[1050px] mx-auto mb-14">
-          <div className="flex flex-col items-center mb-6">
+        <div className="flex flex-col items-center text-center max-w-[1050px] mx-auto mb-8 sm:mb-10">
+          <div className="flex flex-col items-center mb-3">
             <span className="inline-block border-b-2 border-[#0066ff] pb-1 text-[12px] sm:text-[13px] font-bold tracking-[0.25em] text-[#61aaff] uppercase">
               NEED TO KNOW MORE?
             </span>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl font-bold text-white tracking-tight mb-4">
+          <h2 className="text-3xl sm:text-5xl font-bold text-white tracking-tight mb-3">
             Questions? We&apos;ve Got You Covered.
           </h2>
 

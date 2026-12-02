@@ -95,15 +95,15 @@ function CounterNumber({
 
 export default function GlobalFootprint() {
   return (
-    <section id="global" className="py-20 bg-[#f3f7fc] text-slate-900 overflow-hidden relative">
+    <section id="global" className="py-10 sm:py-12 bg-[#f3f7fc] text-slate-900 overflow-hidden relative">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-16">
         {/* Section Heading: Underline equal to text size */}
-        <div className="flex flex-col items-center text-center max-w-[1100px] mx-auto mb-10">
-          <span className="inline-block border-b-2 border-[#0066ff] pb-1 text-[12px] font-bold tracking-[0.2em] text-[#0066ff] uppercase mb-4">
+        <div className="flex flex-col items-center text-center max-w-[1100px] mx-auto mb-6 sm:mb-8">
+          <span className="inline-block border-b-2 border-[#0066ff] pb-1 text-[12px] font-bold tracking-[0.2em] text-[#0066ff] uppercase mb-3">
             OUR GLOBAL FOOTPRINT
           </span>
 
-          <h2 className="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight mb-4">
+          <h2 className="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight mb-3">
             Technology That Connects Operations Across Borders.
           </h2>
 
@@ -114,7 +114,7 @@ export default function GlobalFootprint() {
         </div>
 
         {/* Map directly on the light blue background with balanced card alignment */}
-        <div className="relative w-full aspect-[2174/1100] min-h-[380px] sm:min-h-[520px]">
+        <div className="relative w-full aspect-[2174/1100] min-h-[180px] sm:min-h-[340px]">
           <Image
             src="/assets/world-map.svg"
             alt="Global Footprint Map"
@@ -254,44 +254,44 @@ export default function GlobalFootprint() {
         </div>
 
         {/* 4 Animated Metrics Row: Numbers Animate from 0 */}
-        <div className="pt-8 pb-4 max-w-[1200px] mx-auto">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center divide-y lg:divide-y-0 lg:divide-x divide-slate-300">
+        <div className="pt-5 pb-0 max-w-[1200px] mx-auto">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 text-center lg:divide-x divide-slate-300">
             {/* Metric 1 */}
-            <div className="flex flex-col items-center pt-4 lg:pt-0">
-              <span className="text-5xl sm:text-6xl font-extrabold text-[#0066ff] tracking-tight mb-2">
+            <div className="flex flex-col items-center">
+              <span className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[#0066ff] tracking-tight mb-1.5">
                 <CounterNumber target={50} suffix="+" />
               </span>
-              <span className="text-sm sm:text-base font-semibold text-slate-700">
+              <span className="text-xs sm:text-base font-semibold text-slate-700">
                 Completed Projects
               </span>
             </div>
 
             {/* Metric 2 */}
-            <div className="flex flex-col items-center pt-4 lg:pt-0">
-              <span className="text-5xl sm:text-6xl font-extrabold text-[#0066ff] tracking-tight mb-2">
+            <div className="flex flex-col items-center">
+              <span className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[#0066ff] tracking-tight mb-1.5">
                 <CounterNumber target={100} suffix="+" />
               </span>
-              <span className="text-sm sm:text-base font-semibold text-slate-700">
+              <span className="text-xs sm:text-base font-semibold text-slate-700">
                 Happy Clients
               </span>
             </div>
 
             {/* Metric 3 */}
-            <div className="flex flex-col items-center pt-4 lg:pt-0">
-              <span className="text-5xl sm:text-6xl font-extrabold text-[#0066ff] tracking-tight mb-2">
+            <div className="flex flex-col items-center">
+              <span className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[#0066ff] tracking-tight mb-1.5">
                 <CounterNumber target={25} suffix="+" />
               </span>
-              <span className="text-sm sm:text-base font-semibold text-slate-700">
+              <span className="text-xs sm:text-base font-semibold text-slate-700">
                 Countries Served
               </span>
             </div>
 
             {/* Metric 4 */}
-            <div className="flex flex-col items-center pt-4 lg:pt-0">
-              <span className="text-5xl sm:text-6xl font-extrabold text-[#0066ff] tracking-tight mb-2">
+            <div className="flex flex-col items-center">
+              <span className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[#0066ff] tracking-tight mb-1.5">
                 <CounterNumber target={99.9} suffix="%" decimals={1} />
               </span>
-              <span className="text-sm sm:text-base font-semibold text-slate-700">
+              <span className="text-xs sm:text-base font-semibold text-slate-700">
                 Client Satisfaction
               </span>
             </div>

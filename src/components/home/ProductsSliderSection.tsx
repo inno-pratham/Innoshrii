@@ -112,16 +112,12 @@ export default function ProductsSliderSection() {
   return (
     <section
       id="products"
-      className="pt-10 sm:pt-14 pb-12 sm:pb-16 bg-[#031723] text-white relative overflow-hidden"
+      className="pt-8 sm:pt-10 pb-8 sm:pb-12 bg-[#031723] text-white relative overflow-hidden"
     >
       <div className="max-w-[1440px] mx-auto px-6 lg:px-16 relative z-10">
         {/* Section Heading: Compact */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-6 sm:mb-8">
-          <div className="flex items-center gap-3">
-            <span className="text-3xl sm:text-4xl font-bold text-[#61aaff] leading-none min-w-[42px] transition-all font-manrope">
-              {String(activeIndex + 1).padStart(2, "0")}
-            </span>
-            <div className="w-[1.5px] h-7 bg-slate-700" />
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-5 sm:mb-6">
+          <div className="flex items-center">
             <h2 className="text-lg sm:text-xl font-bold text-white tracking-wider uppercase inline-block border-b-2 border-[#0066ff] pb-0.5 font-manrope">
               OUR PRODUCTS
             </h2>

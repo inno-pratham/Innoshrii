@@ -8,10 +8,10 @@ export const metadata = {
 
 export default function TermsOfServicePage() {
   return (
-    <div className="bg-white min-h-screen text-slate-900 pt-[100px] pb-24">
+    <div className="bg-white min-h-screen text-slate-900 pt-[96px] pb-12 sm:pb-16">
       <div className="max-w-[1000px] mx-auto px-6">
         {/* Breadcrumb */}
-        <div className="mb-8 text-sm">
+        <div className="mb-6 text-sm">
           <Link href="/" className="text-slate-600 hover:text-black underline font-medium">
             Home
           </Link>
@@ -20,12 +20,12 @@ export default function TermsOfServicePage() {
         </div>
 
         {/* Header */}
-        <div className="border-b border-slate-200 pb-8 mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-[#0066ff] text-xs font-semibold mb-4">
+        <div className="border-b border-slate-200 pb-6 mb-8">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-[#0066ff] text-xs font-semibold mb-3">
             <FileCheck className="w-4 h-4" />
             <span>Master Services Agreement</span>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight mb-4">
+          <h1 className="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight mb-3">
             Terms of Service
           </h1>
           <p className="text-slate-500 text-sm">
@@ -34,7 +34,7 @@ export default function TermsOfServicePage() {
         </div>
 
         {/* Content Body */}
-        <div className="space-y-10 text-slate-700 leading-relaxed text-[15px] sm:text-base">
+        <div className="space-y-8 text-slate-700 leading-relaxed text-[15px] sm:text-base">
           <section>
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3 flex items-center gap-2.5">
               <Scale className="w-5 h-5 text-[#0066ff]" />
@@ -106,8 +106,8 @@ export default function TermsOfServicePage() {
                   legal@innoshri.com
                 </a>{" "}
                 /{" "}
-                <a href="mailto:contact.us@innoshri.com" className="text-[#0066ff] underline">
-                  contact.us@innoshri.com
+                <a href="mailto:support@innoshri.com" className="text-[#0066ff] underline">
+                  support@innoshri.com
                 </a>
               </div>
             </div>

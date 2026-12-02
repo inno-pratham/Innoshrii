@@ -180,9 +180,9 @@ function ApplyFormContent() {
       </section>
 
       {/* Main Content Container */}
-      <div className="max-w-[1200px] mx-auto px-6 pt-8 pb-24">
+      <div className="max-w-[1200px] mx-auto px-6 pt-6 pb-12">
         {/* Breadcrumbs: Home / Careers */}
-        <div className="mb-10 text-sm">
+        <div className="mb-6 text-sm">
           <Link href="/" className="text-slate-700 hover:text-black underline font-medium">
             Home
           </Link>
@@ -231,7 +231,7 @@ function ApplyFormContent() {
         </div>
 
         {/* Role Description Sections */}
-        <div className="space-y-10 max-w-[900px] mb-20">
+        <div className="space-y-8 max-w-[900px] mb-12">
           {/* About the role */}
           <div>
             <h2 className="text-2xl font-bold text-slate-900 mb-3">About the role</h2>
@@ -320,7 +320,7 @@ function ApplyFormContent() {
                     onChange={(e) =>
                       setFormData({ ...formData, firstName: e.target.value })
                     }
-                    className="w-full px-4 py-3 rounded-lg border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0066ff] transition-colors"
+                    className="w-full px-4 py-3 rounded-lg border border-slate-300 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0066ff] transition-colors"
                   />
                 </div>
                 <div>
@@ -335,7 +335,7 @@ function ApplyFormContent() {
                     onChange={(e) =>
                       setFormData({ ...formData, lastName: e.target.value })
                     }
-                    className="w-full px-4 py-3 rounded-lg border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0066ff] transition-colors"
+                    className="w-full px-4 py-3 rounded-lg border border-slate-300 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0066ff] transition-colors"
                   />
                 </div>
               </div>
@@ -349,12 +349,12 @@ function ApplyFormContent() {
                   <input
                     type="email"
                     required
-                    placeholder="+91 99999999"
+                    placeholder="youremail@company.com"
                     value={formData.email}
                     onChange={(e) =>
                       setFormData({ ...formData, email: e.target.value })
                     }
-                    className="w-full px-4 py-3 rounded-lg border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0066ff] transition-colors"
+                    className="w-full px-4 py-3 rounded-lg border border-slate-300 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0066ff] transition-colors"
                   />
                 </div>
                 <div>
@@ -364,12 +364,12 @@ function ApplyFormContent() {
                   <input
                     type="tel"
                     required
-                    placeholder="+91 99999999"
+                    placeholder="+91 9822653915"
                     value={formData.phone}
                     onChange={(e) =>
                       setFormData({ ...formData, phone: e.target.value })
                     }
-                    className="w-full px-4 py-3 rounded-lg border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0066ff] transition-colors"
+                    className="w-full px-4 py-3 rounded-lg border border-slate-300 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0066ff] transition-colors"
                   />
                 </div>
               </div>
@@ -386,7 +386,7 @@ function ApplyFormContent() {
                   onChange={(e) =>
                     setFormData({ ...formData, linkedin: e.target.value })
                   }
-                  className="w-full px-4 py-3 rounded-lg border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0066ff] transition-colors"
+                  className="w-full px-4 py-3 rounded-lg border border-slate-300 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0066ff] transition-colors"
                 />
               </div>
 
@@ -402,7 +402,7 @@ function ApplyFormContent() {
                   onChange={(e) =>
                     setFormData({ ...formData, portfolio: e.target.value })
                   }
-                  className="w-full px-4 py-3 rounded-lg border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0066ff] transition-colors"
+                  className="w-full px-4 py-3 rounded-lg border border-slate-300 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0066ff] transition-colors"
                 />
               </div>
 
@@ -445,7 +445,7 @@ function ApplyFormContent() {
                   onChange={(e) =>
                     setFormData({ ...formData, fitReason: e.target.value })
                   }
-                  className="w-full px-4 py-3 rounded-lg border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0066ff] transition-colors resize-none"
+                  className="w-full px-4 py-3 rounded-lg border border-slate-300 text-base sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0066ff] transition-colors resize-none"
                 />
               </div>
 

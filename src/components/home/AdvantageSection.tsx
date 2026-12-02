@@ -19,14 +19,14 @@ export default function AdvantageSection() {
   ];
 
   return (
-    <section id="advantages" className="bg-[#161f32] text-white py-20">
+    <section id="advantages" className="bg-[#161f32] text-white py-10 sm:py-12">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-16">
         {/* Heading (Figma Node 372:2757): Underline equal to text size */}
-        <div className="flex flex-col items-center text-center max-w-[950px] mx-auto mb-14">
-          <div className="inline-block border-b-2 border-[#55a6ff] pb-1 text-xs sm:text-sm font-semibold uppercase tracking-widest text-[#eeeff1] mb-6">
+        <div className="flex flex-col items-center text-center max-w-[950px] mx-auto mb-8 sm:mb-10">
+          <div className="inline-block border-b-2 border-[#55a6ff] pb-1 text-xs sm:text-sm font-semibold uppercase tracking-widest text-[#eeeff1] mb-3">
             THE RESILBIZ-AI ADVANTAGE
           </div>
-          <h2 className="text-3xl sm:text-5xl font-bold text-white tracking-tight mb-4">
+          <h2 className="text-3xl sm:text-5xl font-bold text-white tracking-tight mb-3">
             Intelligence That Adapts to Your Operations.
           </h2>
           <p className="text-[#ebedef] text-base sm:text-lg leading-relaxed max-w-[850px]">

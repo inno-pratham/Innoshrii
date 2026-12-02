@@ -3,10 +3,10 @@ import { ArrowUpRight } from "lucide-react";
 
 export default function JoinTeamSection() {
   return (
-    <section className="bg-white py-14 sm:py-16">
+    <section className="bg-white py-8 sm:py-10">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-16">
         {/* Light Blue Box with subtle rounded-lg matching Figma Screenshot 7 */}
-        <div className="max-w-[1240px] mx-auto bg-[#e1effe]/80 border border-[#b9dbfe] rounded-lg p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm">
+        <div className="max-w-[1240px] mx-auto bg-[#e1effe]/80 border border-[#b9dbfe] rounded-lg p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm">
           <div className="max-w-[750px]">
             <h2 className="text-2xl sm:text-3xl font-bold text-[#045fc8] mb-2 tracking-tight">
               Join Our Team

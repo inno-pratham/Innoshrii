@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Manrope, Outfit } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
@@ -24,6 +24,12 @@ const outfit = Outfit({
   variable: "--font-outfit",
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://innoshri.com"),
@@ -146,9 +152,9 @@ const jsonLdOrg = {
       },
       "contactPoint": {
         "@type": "ContactPoint",
-        "telephone": "+91 999999999",
+        "telephone": "+91 9822653915",
         "contactType": "customer service",
-        "email": "contact.us@innoshri.com",
+        "email": "support@innoshri.com",
         "availableLanguage": ["English", "Hindi"],
       },
       "memberOf": {

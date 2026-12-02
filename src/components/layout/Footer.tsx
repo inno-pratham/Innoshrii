@@ -23,7 +23,7 @@ export default function Footer() {
   const sections = contentJson.footer.sections;
 
   return (
-    <footer className="bg-[#161f32] text-white pt-10 pb-1 border-t border-slate-800">
+    <footer className="bg-[#161f32] text-white pt-10 pb-4 sm:pb-3 border-t border-slate-800">
       <div className="max-w-[1340px] mx-auto px-6 lg:px-8">
         {/* Main Content Area */}
         <div className="pb-5 border-b border-slate-700/60">

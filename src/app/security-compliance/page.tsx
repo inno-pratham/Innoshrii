@@ -8,10 +8,10 @@ export const metadata = {
 
 export default function SecurityCompliancePage() {
   return (
-    <div className="bg-white min-h-screen text-slate-900 pt-[100px] pb-24">
+    <div className="bg-white min-h-screen text-slate-900 pt-[96px] pb-12 sm:pb-16">
       <div className="max-w-[1000px] mx-auto px-6">
         {/* Breadcrumb */}
-        <div className="mb-8 text-sm">
+        <div className="mb-6 text-sm">
           <Link href="/" className="text-slate-600 hover:text-black underline font-medium">
             Home
           </Link>
@@ -20,12 +20,12 @@ export default function SecurityCompliancePage() {
         </div>
 
         {/* Header */}
-        <div className="border-b border-slate-200 pb-8 mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-[#0066ff] text-xs font-semibold mb-4">
+        <div className="border-b border-slate-200 pb-6 mb-8">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-[#0066ff] text-xs font-semibold mb-3">
             <ShieldCheck className="w-4 h-4 text-emerald-600" />
             <span>Zero-Trust Enterprise Architecture</span>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight mb-4">
+          <h1 className="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight mb-3">
             Security &amp; Compliance
           </h1>
           <p className="text-slate-500 text-sm">
@@ -34,7 +34,7 @@ export default function SecurityCompliancePage() {
         </div>
 
         {/* 4 Pillars Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-8 sm:mb-10">
           <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200">
             <Lock className="w-8 h-8 text-[#0066ff] mb-3" />
             <h3 className="text-lg font-bold text-slate-900 mb-2">End-to-End Cryptography</h3>
@@ -69,7 +69,7 @@ export default function SecurityCompliancePage() {
         </div>
 
         {/* Detailed Sections */}
-        <div className="space-y-10 text-slate-700 leading-relaxed text-[15px] sm:text-base">
+        <div className="space-y-8 text-slate-700 leading-relaxed text-[15px] sm:text-base">
           <section>
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3 flex items-center gap-2.5">
               <HardDrive className="w-5 h-5 text-[#0066ff]" />

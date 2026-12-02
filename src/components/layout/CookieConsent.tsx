@@ -74,7 +74,7 @@ export default function CookieConsent() {
 
   return (
     /* Floating non-blocking corner notification card (Zero backdrop, zero screen freeze) */
-    <div className="fixed bottom-3 right-3 sm:bottom-6 sm:right-6 z-40 max-w-[420px] w-[calc(100vw-1.5rem)] pointer-events-none">
+    <div className="fixed bottom-20 right-3 sm:bottom-6 sm:right-20 z-40 max-w-[400px] w-[calc(100vw-1.5rem)] pointer-events-none">
       <div className="pointer-events-auto bg-[#031723]/95 backdrop-blur-xl text-white border border-slate-700/80 rounded-2xl p-5 shadow-[0_20px_50px_rgba(0,0,0,0.6)] animate-in fade-in slide-in-from-bottom-4 duration-300">
         
         {/* VIEW 1: COMPACT BANNER */}

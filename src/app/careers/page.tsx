@@ -65,9 +65,9 @@ export default function CareersPage() {
       </section>
 
       {/* Main Content Container */}
-      <div className="max-w-[1200px] mx-auto px-6 pt-8 pb-20">
+      <div className="max-w-[1200px] mx-auto px-6 pt-6 pb-12">
         {/* Breadcrumbs: Home / Careers */}
-        <div className="mb-10 text-sm">
+        <div className="mb-6 text-sm">
           <Link href="/" className="text-slate-700 hover:text-black underline font-medium">
             Home
           </Link>
@@ -76,11 +76,11 @@ export default function CareersPage() {
         </div>
 
         {/* Heading & Subtitle */}
-        <div className="text-center max-w-[840px] mx-auto mb-16">
-          <span className="text-xs font-mono font-bold tracking-widest text-[#0066ff] uppercase mb-3 block">
+        <div className="text-center max-w-[840px] mx-auto mb-10">
+          <span className="text-xs font-mono font-bold tracking-widest text-[#0066ff] uppercase mb-2.5 block">
             Careers at InnoShri
           </span>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight mb-5">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight mb-4">
             Join Our Team
           </h1>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
@@ -89,7 +89,7 @@ export default function CareersPage() {
         </div>
 
         {/* Open Positions Section */}
-        <div className="max-w-[920px] mx-auto mb-14">
+        <div className="max-w-[920px] mx-auto mb-10">
           <div className="flex items-center justify-between mb-8 pb-3 border-b border-slate-200">
             <div>
               <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
@@ -168,7 +168,7 @@ export default function CareersPage() {
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-3 self-end sm:self-center shrink-0">
+                      <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto justify-start sm:justify-end shrink-0">
                         <button
                           type="button"
                           onClick={() => toggleExpand(job.slug)}

@@ -50,7 +50,7 @@ export default function FloatingActions() {
 
       {/* Floating WhatsApp Action (Clean, No glow) */}
       <a
-        href="https://wa.me/919876543210?text=Hello%20InnoShri%20Team%2C%20I%20would%20like%20to%20learn%20more%20about%20ResilBiz-AI%20solutions."
+        href="https://wa.me/919822653915?text=Hello%20InnoShri%20Team%2C%20I%20would%20like%20to%20learn%20more%20about%20ResilBiz-AI%20solutions."
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with InnoShri on WhatsApp"

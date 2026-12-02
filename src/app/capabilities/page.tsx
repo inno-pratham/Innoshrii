@@ -23,7 +23,7 @@ export default function CapabilitiesPage() {
   return (
     <div className="bg-[#031723] text-white min-h-screen">
       {/* 1. HERO HEADER WITH PERSPECTIVE INFRASTRUCTURE BG IMAGE */}
-      <section className="relative pt-20 sm:pt-24 pb-10 sm:pb-12 border-b border-white/10 overflow-hidden">
+      <section className="relative pt-20 sm:pt-24 pb-8 sm:pb-10 border-b border-white/10 overflow-hidden">
         {/* Background infrastructure perspective image */}
         <div className="absolute inset-0 pointer-events-none">
           <Image
@@ -65,8 +65,8 @@ export default function CapabilitiesPage() {
       </section>
 
       {/* 2. THE CAPABILITIES - ALTERNATING CARDS (ONE CONTENT ON LEFT, NEXT ON RIGHT) */}
-      <section className="py-16 sm:py-20 bg-[#020d18] border-b border-white/10">
-        <div className="max-w-[1340px] mx-auto px-6 lg:px-8 space-y-8">
+      <section className="py-10 sm:py-12 bg-[#020d18] border-b border-white/10">
+        <div className="max-w-[1340px] mx-auto px-6 lg:px-8 space-y-6">
           {CAPABILITIES.map((cap, idx) => {
             const isImageLeft = idx % 2 === 1;
             return (
@@ -164,8 +164,8 @@ export default function CapabilitiesPage() {
       </section>
 
       {/* 3. MULTI-PROTOCOL COMPATIBILITY MATRIX - FULL WIDTH CLEAN WHITE BACKGROUND */}
-      <section className="py-20 bg-white text-slate-900 border-b border-slate-200">
-        <div className="max-w-[1340px] mx-auto px-6 lg:px-8 space-y-10">
+      <section className="py-10 sm:py-12 bg-white text-slate-900 border-b border-slate-200">
+        <div className="max-w-[1340px] mx-auto px-6 lg:px-8 space-y-6 sm:space-y-8">
           <div className="text-center space-y-3">
             <span className="text-xs font-mono font-bold tracking-widest text-[#0066ff] uppercase">
               Interoperability
@@ -207,7 +207,7 @@ export default function CapabilitiesPage() {
       </section>
 
       {/* 4. BOTTOM CONSULTATION CTA */}
-      <section className="py-20 bg-[#031723] text-white text-center">
+      <section className="py-10 sm:py-12 bg-[#031723] text-white text-center">
         <div className="max-w-2xl mx-auto px-6 space-y-6">
           <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white">
             Verify Compatibility With Your Facility Infrastructure

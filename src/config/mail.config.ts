@@ -7,7 +7,7 @@ export const EMAIL_ADDRESSES = {
   DEFAULT_SENDER: "contact.us@innoshri.com",
   SUPPORT: "support@innoshri.com",
   CAREERS: "careers@innoshri.com",
-  CONTACT: "contact.us@innoshri.com",
+  CONTACT: "support@innoshri.com",
 } as const;
 
 export type SystemEmailRole = keyof typeof EMAIL_ADDRESSES;
@@ -15,7 +15,7 @@ export type SystemEmailRole = keyof typeof EMAIL_ADDRESSES;
 export const MAIL_CONSTANTS = {
   COMPANY_NAME: "InnoShri Pvt. Ltd. | ResilBiz-AI Enterprise Platform",
   COMPANY_ADDRESS: "DS Ikon, 4th Floor, Laxman Nagar, Baner, Pune 411045, Maharashtra, India",
-  COMPANY_PHONE: "+91 999999999",
+  COMPANY_PHONE: "+91 9822653915",
   COMPANY_WEBSITE: "https://innoshri.com",
   EMAIL_SERVICE: "gmail",
   LOGO_FILENAME: "innoshri-logo.png",
